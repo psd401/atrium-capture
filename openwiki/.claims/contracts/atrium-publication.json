@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:df1a8236906678aa5a5cec163b08c65b1b621d1b86cc0ded31f8caa3d1a90ff0",
+  "claims": [
+    {
+      "id": "claim_5d9beaa61b894e03bea2c7284e8bb688",
+      "statement": "Production Atrium access is isolated behind the AtriumGateway interface, which has an UnavailableAtriumGateway (live_unavailable), a ProductionAtriumGateway for the documented AI Studio v1 routes, and a MockAtriumGateway with failure injection; the local HTTP mock uses only the non-production /_mock/atrium-capture/v1 route.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/mock-gateway.ts",
+          "version": "repo-file-v1:sha256:6a446c653e48b851133aaff141636feede7e837f836c547cc6851b087752164c"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/mock-server.ts",
+          "version": "repo-file-v1:sha256:3b7ebdf5910fb9a2f6c1aa2b2d2c6c1ccdd79a43caf6963f8a0e1253e9389e94"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd4518fdc9ee422b9dc1a2a646a5c067",
+      "statement": "Browser draft publishing is gated: it is refused unless the gateway reports idempotentWrites and immutableAssets and authentication is not_required or signed_in; internal publication and retry apply the same check.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/publication-service.ts",
+          "version": "repo-file-v1:sha256:affffe744fd8c85ddc6332313ad566e33bd902cb5fcfb2cd941bfd83b33450fa"
+        }
+      ]
+    },
+    {
+      "id": "claim_09256b739ef3434e99d1be7fd1328e59",
+      "statement": "The production gateway reports live_unavailable when its configured check fails, which happens when the managed policy is invalid or no OAuth client is available, so capabilities fail closed rather than falling back.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_046b0634b70345678152a5ceb91900bf",
+      "statement": "Both clients use the fixed origin https://aistudio.psd401.ai, the /api/oauth/auth, /api/oauth/token, and /api/oauth/revocation endpoints, and the scopes openid, profile, offline_access, content:read, content:create, content:update, and content:publish_internal, and send the Atrium origin as the resource indicator.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureMacPlatform/ProductionNativeAtriumGateway.swift",
+          "version": "repo-file-v1:sha256:2f82f9a9701aa94ff49e47669aa1301528f06d2638791046aaf6e0a39bf0c32a"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd0ca987fbb04000a798b82a79ee7763",
+      "statement": "The browser extension bundles public OAuth client UUID ae781263-20c0-4b0c-8a34-8be01ab72fb1 and the Mac app bundles fbdaa815-1b0f-435b-805f-1732805720c1; these public UUIDs are identifiers rather than credentials, and users configure no OAuth settings.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureMacPlatform/ProductionNativeAtriumGateway.swift",
+          "version": "repo-file-v1:sha256:2f82f9a9701aa94ff49e47669aa1301528f06d2638791046aaf6e0a39bf0c32a"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_f798338dabf1434888dc78339e5ec869",
+      "statement": "A valid Chrome managed-policy atriumOAuthClientId overrides the bundled browser client UUID, while an invalid managed policy makes the browser client unconfigured and fails closed.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/managed-policy.ts",
+          "version": "repo-file-v1:sha256:2021f7bf9c4efe84803d5c9327ba57842496658fda62dafdeb4b3b464c355a9f"
+        }
+      ]
+    },
+    {
+      "id": "claim_070d56f372654f37a8e32409c4624c0e",
+      "statement": "The Mac client resolves its OAuth client ID from the ATRIUM_CAPTURE_OAUTH_CLIENT_ID environment variable, the AtriumOAuthClientId defaults key, the AtriumOAuthClientId bundle key, then the bundled UUID, and a non-UUID value disables the client.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureMacPlatform/ProductionNativeAtriumGateway.swift",
+          "version": "repo-file-v1:sha256:2f82f9a9701aa94ff49e47669aa1301528f06d2638791046aaf6e0a39bf0c32a"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e2524ce97d04a7192d6d047e37e7532",
+      "statement": "The browser and native redirects are exact: https://eomlblaiglafndhplfhilmdcaofhkkbj.chromiumapp.org/atrium produced by chrome.identity.getRedirectURL('atrium') for the browser, and org.psd401.atrium-capture:/oauth/callback for the Mac app.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/browser-oauth.ts",
+          "version": "repo-file-v1:sha256:a22b20a510741ed0d3e92664fc0ccc9ef6045c0df00fe7959210dc4d807150f7"
+        },
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureMacPlatform/ProductionNativeAtriumGateway.swift",
+          "version": "repo-file-v1:sha256:2f82f9a9701aa94ff49e47669aa1301528f06d2638791046aaf6e0a39bf0c32a"
+        },
+        {
+          "resource": "repo://scripts/verify-atrium-production-boundary.mjs",
+          "version": "repo-file-v1:sha256:a9e381bbb561fa13443bb27b022e6a1de0f003bbb445bc45d0abd1e834f0a58e"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa8dbb5ef2fe48c3a68e1d365057ac1e",
+      "statement": "Authorization uses PKCE with S256: createPkceRequest generates a 32-byte verifier and a 24-byte state, sends the S256 challenge, and the callback is rejected on origin or path mismatch, state mismatch, an OAuth error, or a missing or oversized code.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/browser-oauth.ts",
+          "version": "repo-file-v1:sha256:a22b20a510741ed0d3e92664fc0ccc9ef6045c0df00fe7959210dc4d807150f7"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0a4e95b685344f6b36d45251b42e3c7",
+      "statement": "Browser OAuth tokens are stored in chrome.storage.local under atriumOAuthTokens after the background worker restricts that storage area to TRUSTED_CONTEXTS; token records are bound to their client ID, and only a bounded status (signed_in, signed_out, or unconfigured) crosses runtime messages.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/browser-oauth.ts",
+          "version": "repo-file-v1:sha256:a22b20a510741ed0d3e92664fc0ccc9ef6045c0df00fe7959210dc4d807150f7"
+        }
+      ]
+    },
+    {
+      "id": "claim_22fadf10f147413db48fb465bafc948b",
+      "statement": "Browser token refresh is single-flight: concurrent access-token requests share one in-flight refresh, and a refresh failing with invalid_grant or a non-retryable error clears the stored tokens.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/browser-oauth.ts",
+          "version": "repo-file-v1:sha256:a22b20a510741ed0d3e92664fc0ccc9ef6045c0df00fe7959210dc4d807150f7"
+        }
+      ]
+    },
+    {
+      "id": "claim_293a13d0218a429a90a99793af9b7b6c",
+      "statement": "Browser sign-out clears local tokens first and then makes a best-effort revocation request, so local sign-out remains authoritative even if revocation fails.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/browser-oauth.ts",
+          "version": "repo-file-v1:sha256:a22b20a510741ed0d3e92664fc0ccc9ef6045c0df00fe7959210dc4d807150f7"
+        }
+      ]
+    },
+    {
+      "id": "claim_541bfb1d43e140b0b0fc7f9a26729858",
+      "statement": "Mac OAuth tokens are stored in the Keychain via KeychainTokenStore; the NativeOAuthCoordinator refreshes within 60 seconds of expiry, deletes tokens on a non-retryable refresh failure, and revokes them on sign-out.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureMacPlatform/KeychainAndOAuth.swift",
+          "version": "repo-file-v1:sha256:4c8dad725e37801eb500684504413e39a23c3fcf053258c8a5bd46e247fd1ed9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b98c2ad255048ba9b982297b2bcfecd",
+      "statement": "config/browser-identity.json records extensionId eomlblaiglafndhplfhilmdcaofhkkbj, which matches ADR 0009 and the browser redirect and origin used in code and verifiers; the file's publicKey is added as a key field only to non-store builds, and it is omitted when ATRIUM_CAPTURE_STORE_UPLOAD=1 because the Chrome Web Store rejects key in uploaded manifests.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/wxt.config.ts",
+          "version": "repo-file-v1:sha256:0f0db8d867888ed9d01b116acc215292fc17ba7ea92ff7beaf78428b6221f221"
+        },
+        {
+          "resource": "repo://config/browser-identity.json",
+          "version": "repo-file-v1:sha256:d03b1313c84ebd82a63bf87e0031e68f0357febfc4bc970fa30019305e88cace"
+        },
+        {
+          "resource": "repo://docs/adr/0009-chrome-web-store-authoritative-identity.md",
+          "version": "repo-file-v1:sha256:754c296ccba331bddc2c0a4024d6f31c8d9778f4f45d670617cc1a829a69a4d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0a5cb075fe6436fb1dcf8aed3a9865f",
+      "statement": "The provisional extension ID jldnpmcpimhabiphcglkbgmbffpoocpo appears only in ADR 0009 and no source file, so no accepted production code path uses it.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0009-chrome-web-store-authoritative-identity.md",
+          "version": "repo-file-v1:sha256:754c296ccba331bddc2c0a4024d6f31c8d9778f4f45d670617cc1a829a69a4d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c78460a10ee8442696c2d360135fd391",
+      "statement": "Atrium browser sign-in and publishing were recorded as blocked by a July 26 retest until Atrium registers the exact Store callback and chrome-extension origin; native authorization remained accepted, and this status is time-bound.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0009-chrome-web-store-authoritative-identity.md",
+          "version": "repo-file-v1:sha256:754c296ccba331bddc2c0a4024d6f31c8d9778f4f45d670617cc1a829a69a4d9"
+        },
+        {
+          "resource": "repo://docs/atrium-integration.md",
+          "version": "repo-file-v1:sha256:6f6e37d40abb6f08d9033ad7dcc31721dcc78b1575e91aed8d269f337e4a5021"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e6d3519c1094e469f735bcd3b28ee97",
+      "statement": "Private object creation is bodyless and private by default: the gateway sends visibility private with the capture sourceRef and an idempotency key, and rejects a response that is not private or that carries a currentVersionId.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_9aedbd05b4f44ef8866796f9fb68e58c",
+      "statement": "DurablePublisher advances a job through queued, creatingObject, uploadingAssets, creatingVersion, readyAsDraft, publishingInternal, and complete, saving each phase transition before the next remote request.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7dc5038d1b84b089b25f5bb4b261269",
+      "statement": "Only assets in the publishableLocal state are uploaded; requirePublishableAsset rejects any other asset and raw bytes are never loaded for upload.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fd91d27048c4d749e52386c0129dd12",
+      "statement": "Retryable errors keep the current phase and record lastError, while non-retryable errors move the job to needsAttention; retry() moves a needsAttention job to the phase implied by its durable identifiers (recoveryPhase) rather than restarting the job.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6981d3798694cba9f16b747bbc3984d",
+      "statement": "The browser publication service serializes its publish operations on one queue and resumes all stored jobs at worker start through resumePending.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/publication-service.ts",
+          "version": "repo-file-v1:sha256:affffe744fd8c85ddc6332313ad566e33bd902cb5fcfb2cd941bfd83b33450fa"
+        }
+      ]
+    },
+    {
+      "id": "claim_12e0794e114a4fbe9daf12e36bc9dd72",
+      "statement": "The createTitle snapshot is persisted on the job before the first create request, and a retried create sends the same body and idempotency key; a job created before this field existed has its current title persisted before its first post-upgrade create.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativePublishing.swift",
+          "version": "repo-file-v1:sha256:44fae6425cc147b1f2a8c4a94556f1664f8e20082be690e8118117b3de5898be"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_f229f94b88b14d898c8707292078ec75",
+      "statement": "Version creation sends If-Match \"none\" and the key capture:<jobId>:version; the response must return the same version ID as currentVersionId, and the reader URL is /atrium/<id>/edit on the Atrium origin.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_09ae458199c147a9ad236953ed0e6759",
+      "statement": "Generated Markdown uses canonical ::atrium-asset directives for remote asset IDs and does not include the object title, so a rename cannot leave a stale heading in an immutable version.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_291cdbfaa97b4c48ba09ced7a8b97423",
+      "statement": "Internal publication is a separate action reachable only from readyAsDraft; it posts destination intranet with its own idempotency key and If-Match set to the exact version ID, and the response must confirm the same object, the intranet destination, and the published version.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_b350916d9062454490d11f9dcf45ae75",
+      "statement": "Before any network request, the production gateway recomputes SHA-256 from the exact bytes and rejects a mismatch with the caller's digest.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_31d3d51c7590428d9ea473bd2d8025f0",
+      "statement": "Before reserving an asset, the gateway lists the content's assets and reuses a ready row matching the deterministic filename, content type, byte length, SHA-256, capture_step purpose, and dimensions; a matching pending or quarantined row is replayed through the idempotent per-asset initiation to obtain a fresh upload request.",
+      "evidence": [
+        {
+          "resource": "repo://docs/atrium-integration.md",
+          "version": "repo-file-v1:sha256:6f6e37d40abb6f08d9033ad7dcc31721dcc78b1575e91aed8d269f337e4a5021"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_de3dbe61c80e4970b263a1f4158d42a2",
+      "statement": "Asset bytes go only to a server-issued HTTPS PUT on an AWS S3 hostname without a bearer token; the initiation response must match the requested content type and encode the reviewed digest in its checksum, and checksum headers are deduplicated against the presigned query or signed headers and fail closed on disagreement.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea09139615c5482bb24335b29c0136f4",
+      "statement": "Asset completion runs even after an upload error; success recovers a committed upload, and only a failed completion surfaces the upload error.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_364f3af6be3a48c5a019a21a5437f2f1",
+      "statement": "API requests have a 30-second deadline and direct asset uploads a 120-second deadline.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_c48ea47d290a4c5c8c774538c85835e1",
+      "statement": "The failure-after-commit tests inject a connection loss after the remote commit at create_object, at each asset upload, and at create_version, and assert one object, one copy of each asset, and one version after retry; separate tests cover publish_internal and the title freeze.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/test/atrium-client.test.ts",
+          "version": "repo-file-v1:sha256:0274673e1977cba054ce159b3cd261b4616f3e7269a684141f7cc5e32fb88ad9"
+        }
+      ]
+    },
+    {
+      "id": "claim_065dfb4b5a6044469955c07edc2603e3",
+      "statement": "The title sync algorithm skips jobs without a contentObjectId and jobs whose remoteTitle equals the session title; otherwise it PATCHes the content object with the session title, verifies the returned ID and title, saves remoteTitle on success, and on failure records a title_update_failed lastError without changing the job phase.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bcd380149fc48e29a41af8f06810889",
+      "statement": "syncTitle runs at the start of every resume, after object creation, and for every job during resumePending; the native publisher applies the same title sequence in resumeExclusive.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativePublishing.swift",
+          "version": "repo-file-v1:sha256:44fae6425cc147b1f2a8c4a94556f1664f8e20082be690e8118117b3de5898be"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_16fa2295cfae451a991edd99506aba02",
+      "statement": "The browser's startNewSession rejects a new guide while the current session is recording or paused, keeps the prior session stored, and does not cancel existing outbox jobs.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_71f5302641c64fbf9174e488a679d107",
+      "statement": "A session is publishable only when its state is publishable and its review status is approved, enforced by assertPublishableSession before enqueue and during job execution.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_609a9f213690481b877ff492fc9e19bd",
+      "statement": "Capture source provenance omits sourceOrigins under source-URL retention none, otherwise keeps at most 20 unique normalized HTTP(S) origins and drops loopback, link-local, private-network, and localhost literals; the Mac native source reference carries no origin field.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativePublishing.swift",
+          "version": "repo-file-v1:sha256:44fae6425cc147b1f2a8c4a94556f1664f8e20082be690e8118117b3de5898be"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_735e705987054faba903db6bd4ebae5d",
+      "statement": "scripts/verify-atrium-production-boundary.mjs (bun run smoke:atrium) checks OIDC discovery issuer and endpoints, S256 support, required scopes, and the documented unauthenticated 401 from collection discovery, then requires each client's authorization request to return an HTTP 3xx redirect without invalid_client, invalid_redirect_uri, or invalid_scope; it does not check token CORS.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:3e3e8873b45b3df239edfb1182f1af57796321696e2609f02b91e8ce6dbba9fc"
+        },
+        {
+          "resource": "repo://scripts/verify-atrium-production-boundary.mjs",
+          "version": "repo-file-v1:sha256:a9e381bbb561fa13443bb27b022e6a1de0f003bbb445bc45d0abd1e834f0a58e"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a34fb96d9e44d5cb0930cc1fc28f1f3",
+      "statement": "Token-endpoint CORS is checked by a separate script, bun run smoke:atrium:browser-token, which sends an invalid synthetic code with the chrome-extension origin and passes only on invalid_grant.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:3e3e8873b45b3df239edfb1182f1af57796321696e2609f02b91e8ce6dbba9fc"
+        },
+        {
+          "resource": "repo://scripts/verify-atrium-browser-token-boundary.mjs",
+          "version": "repo-file-v1:sha256:e1db6984d0a4a5e599542666076018ebee32a841ca44260dcf01be7278257912"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfd5a1030dee45ad8dcfdfb180e0bafa",
+      "statement": "bun run smoke:atrium:browser-content runs inside the built extension service worker and requires each of the eight content routes to return 401 INVALID_TOKEN with a request ID under a synthetic invalid token.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:3e3e8873b45b3df239edfb1182f1af57796321696e2609f02b91e8ce6dbba9fc"
+        },
+        {
+          "resource": "repo://scripts/verify-atrium-browser-content-boundary.mjs",
+          "version": "repo-file-v1:sha256:2f240ee55057b0c8158f1bc4893445a107ad6e78f446622ccaa4390d874f973b"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:17:23.535Z"
+  }
+}

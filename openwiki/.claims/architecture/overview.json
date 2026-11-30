@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b9b100bd1a286c005ad06482646e68327c0d1644fce7f7a6d194da29f402847b",
+  "claims": [
+    {
+      "id": "claim_5eaea26d75574c5ca54612b825100128",
+      "statement": "contracts/*.schema.json (capture-session, publish-job, native-bridge) are the language-neutral source of truth for the shared capture and publication model, and TypeScript and Swift must share one synthetic fixture corpus before shipping.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:f75755f9305f1c70d351da67c1ec8d0588cb292ca66ae4ade9bb38ccfa74cbff"
+        },
+        {
+          "resource": "repo://contracts/README.md",
+          "version": "repo-file-v1:sha256:2060153509130f07f5a829c2288e2c389ed73acf2ba318b7d2b0cdb0207837ae"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f62336123844d6c83b42e89d78cacb5",
+      "statement": "Normalized capture targets carry platform-specific detail only in optional browser or macos context objects, so the core capture entity stays platform-neutral; the native recorder fills the macos context and leaves browser empty.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativeRecorder.swift",
+          "version": "repo-file-v1:sha256:0140b4f601a906e22a4eff9f81f8d9e35cf870194a83c9f045fceab1aeefdddb"
+        },
+        {
+          "resource": "repo://contracts/capture-session.schema.json",
+          "version": "repo-file-v1:sha256:154dc6eff77a1b819dacdffa282011e1e47a92a9a09a072c08e0287a2b5d233e"
+        }
+      ]
+    },
+    {
+      "id": "claim_18a030ae1426478dab6be3b779fa2bb9",
+      "statement": "The browser content script emits value-free semantic observations (action, event ID, timestamp, target metadata) and suppresses events from sensitive elements, so typed values and password contents never leave the page.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/recorder.content.ts",
+          "version": "repo-file-v1:sha256:f9ab24bace6b44ef532a2288b403343772b6ebdc20a85e754a08d6fd302aca4f"
+        }
+      ]
+    },
+    {
+      "id": "claim_252a252ad3034d20878338038fc29017",
+      "statement": "The browser service worker accepts a capture event only from the top frame of a trusted tab whose URL passes the managed site policy; any other sender is rejected with untrusted_content_sender before state is touched.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        }
+      ]
+    },
+    {
+      "id": "claim_e71c912f84804c56928e2b3b534a9174",
+      "statement": "Browser recorder commands and events are serialized through a SerialTaskQueue, and the reducer merges duplicate clicks and input bursts on the same target, so repeated events do not create duplicate steps.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        },
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        }
+      ]
+    },
+    {
+      "id": "claim_e971b01a4bf6452fbec06f79e30862ef",
+      "statement": "A screenshot is requested only for an event the reducer classifies as a newly recorded step on an active tab, excluding shortcut events; when the managed storage budget or step limit would be exceeded the recorder pauses and records a health event instead of capturing.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        }
+      ]
+    },
+    {
+      "id": "claim_688fbc8de3394ed78bc799f5c85cc8fb",
+      "statement": "CaptureRepository.applyEvent commits the updated session, any raw screenshot blob, and the event receipt in one IndexedDB transaction, and a replayed eventId returns its stored receipt without a second mutation, so an acknowledged event survives worker suspension and retries are idempotent.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts#L603-L650",
+          "version": "repo-lines-v1:sha256:37170e8fd66c59023d583f81bbc87b267bf88e344670fc0f7985320190a1fb4e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZWM4NjMxOWEyMWMwZjVkZDkwNDhiZmYyZDEwOTM2OWViMmVkNGEyMzE0NzU0NDI2MmZiZWI1N2M2MDcyYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMzNkYzczMWU3ZDA3YjFmMGMwNWNmZWJkN2UxOTIyMDIzZTYwNzdiYzBhZTdiYTMwMTQ4ZjUwODMzYTI1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1NjVkNjU2NjFhY2MxZTNiNThiOTM0YTg1Yzg0ZmRhOTQ2ZjUyMzg3MDUxZDU0NTA3MWIzMGJkNmVlY2M4ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1NjRhNGJjZGEyZmVmYmM0ZTIyMGNjZTU2MjE5MjA0MjFkZWM0ZjE2ODExOTdlY2E2MDJiMzY0ZGJmM2UwZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ebae97910064b7cb195d0b66bfa3c49",
+      "statement": "The browser background listener forwards a capture event to the optional native bridge only after the recorder has persisted it and returned its receipt, and the native bridge forwards only a strict semantic subset when the nativeMessaging permission is granted and the bridge is enabled.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/native-bridge-service.ts",
+          "version": "repo-file-v1:sha256:3247140b48b56544345112ba51515d6945303226e5183696660b530388151e42"
+        }
+      ]
+    },
+    {
+      "id": "claim_8faf14aa1fa342509080669aa76326f0",
+      "statement": "Native-messaging envelopes are metadata-only and capped at 64 KiB on both ends: the browser bridge rejects forbidden keys such as password, value, authorization, and screenshot bytes plus data-image strings, and the Swift NativeBridgeValidator applies the same limits before the native host acknowledges a message.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/native-bridge-service.ts",
+          "version": "repo-file-v1:sha256:3247140b48b56544345112ba51515d6945303226e5183696660b530388151e42"
+        },
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativeBridge.swift",
+          "version": "repo-file-v1:sha256:2368bf1cc1a9b847eadf8b743d34751e138f929d420b20960e7b66ce273af9c2"
+        },
+        {
+          "resource": "repo://contracts/native-bridge.schema.json",
+          "version": "repo-file-v1:sha256:37c652bd4c60d50d382f5245cb56bf1cb65747b93fd4db8cbc2e3da1951321af"
+        }
+      ]
+    },
+    {
+      "id": "claim_0002500c194b4fd28a7ee913edd0b8e7",
+      "statement": "The native host process only validates incoming bridge envelopes and writes an acknowledgement; it does not write capture session state, which remains owned by the browser recorder or by NativeRecorder.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureNativeHost/AtriumCaptureNativeHost.swift",
+          "version": "repo-file-v1:sha256:8915c30ffb9cb6e909d1ec374768192043ea169ad72c7f244b382b6c80fe96f8"
+        }
+      ]
+    },
+    {
+      "id": "claim_e46de966554646f9ae326d9905b90708",
+      "statement": "NativeRecorder is lock-protected and persists the session together with a bounded set of event receipts before returning a decision; a duplicate eventID returns duplicate, and a secure-field event is recorded as a receipt with no screenshot.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativeRecorder.swift",
+          "version": "repo-file-v1:sha256:0140b4f601a906e22a4eff9f81f8d9e35cf870194a83c9f045fceab1aeefdddb"
+        }
+      ]
+    },
+    {
+      "id": "claim_c797c43ad966402fa62be61060cd596c",
+      "statement": "The macOS capture pipeline reads Accessibility synchronously at event time, serializes screenshot work, skips screenshots for secure-field events, coalesces adjacent input and scroll bursts, and deletes any raw frame that the recorder does not reference.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureMacPlatform/MacRecordingCoordinator.swift",
+          "version": "repo-file-v1:sha256:aa0aea76dbb26960a4d2f7b8ecd0dbb20851c6408d71358602134b9c0a118e44"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a506539fa904c63a8b77bbf47320888",
+      "statement": "Publishable screenshots are new PNG derivatives created by flattening: crop and annotations are drawn, opaque redactions render last, and text, EXIF, and time metadata chunks are excluded; raw bytes are removed under the session's retention policy, and only publishable_local assets may enter an upload.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/image-renderer.ts",
+          "version": "repo-file-v1:sha256:1ba9e87f9ef945d1dc40ee0b1266d912cde85183eab137719e84bd7070af6cc1"
+        },
+        {
+          "resource": "repo://docs/adr/0002-flattening-and-raw-retention.md",
+          "version": "repo-file-v1:sha256:caeb77df74397e645150fe61d721a7b4da62d6b504fb6a7451686a9fdf8dc92c"
+        },
+        {
+          "resource": "repo://docs/adr/0004-native-runtime-and-overlay-boundaries.md",
+          "version": "repo-file-v1:sha256:31fcad39373be18aef0ece314dc12277a6d8db72b1400a9d1847518be080b261"
+        }
+      ]
+    },
+    {
+      "id": "claim_e492726fcb594df3b00d40de4070e27e",
+      "statement": "The durable PublishJob advances through queued, creating_object, uploading_assets, creating_version, ready_as_draft, publishing_internal, and complete, persisting each phase and remote identifier before continuing, and every remote write carries an idempotency key derived from the durable job ID.",
+      "evidence": [
+        {
+          "resource": "repo://contracts/publish-job.schema.json",
+          "version": "repo-file-v1:sha256:5e30caa45c173a5ad77c9fd08961ee37bb7db4de8dd20d4fe64cecb95c90087f"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b67e6405e8a4f24b1bca43f9a83e412",
+      "statement": "A retryable publication error records lastError and keeps the current phase so a later resume continues from it, while a non-retryable error moves the job to needs_attention; an explicit retry resumes from the durable recovery phase and reuses stored remote identifiers and idempotency keys rather than creating duplicates.",
+      "evidence": [
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f7acb2187ef4ac797fb46275d4eb442",
+      "statement": "Internal publication is a separate explicit command that is valid only for a ready_as_draft job with a content object ID, and it uses its own idempotency key distinct from the draft creation steps.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/publication-service.ts",
+          "version": "repo-file-v1:sha256:affffe744fd8c85ddc6332313ad566e33bd902cb5fcfb2cd941bfd83b33450fa"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee6d8750b245495f9ea1d633aceabe1b",
+      "statement": "Browser draft publishing is available only when the Atrium gateway reports idempotent writes and immutable assets and authentication is not_required or signed_in; ready or complete jobs mark their session submitted, and resumePending advances all unfinished jobs when the service worker starts.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/publication-service.ts",
+          "version": "repo-file-v1:sha256:affffe744fd8c85ddc6332313ad566e33bd902cb5fcfb2cd941bfd83b33450fa"
+        }
+      ]
+    },
+    {
+      "id": "claim_2674feb136fc44138bd2a174ecfb2821",
+      "statement": "Object creation requests private visibility and uploads include only publishable local assets; a pending asset reservation is recovered by replaying its stable per-asset idempotency key, which yields the same remote asset row with a fresh upload request, as ADR 0006 records for Atrium's idempotent initiation route.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0006-production-atrium-boundary.md",
+          "version": "repo-file-v1:sha256:dfe26cb8ee833259d3f19c0c819e932ba7a05eafd032d1923d9af78ba98c53e1"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_26b8598c73ac4f59b5fe31c27fe732f1",
+      "statement": "All Atrium access goes through a small gateway interface with capability flags: the browser AtriumGateway has production, unavailable, and HTTP mock implementations, the HTTP mock accepts only the /_mock/atrium-capture/v1 namespace, and the native side uses a NativeAtriumGateway protocol with an unavailable default.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativePublishing.swift",
+          "version": "repo-file-v1:sha256:44fae6425cc147b1f2a8c4a94556f1664f8e20082be690e8118117b3de5898be"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/http-mock-gateway.ts",
+          "version": "repo-file-v1:sha256:6c949ca569c4eb1b58ed89673936ec9934205be21dcf0ca01985f155e95d4e84"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/live-gateway.ts",
+          "version": "repo-file-v1:sha256:03b86a80ffb85c0674027e007b88bdc1b43e03b68c42ad6fc47457540773e917"
+        }
+      ]
+    },
+    {
+      "id": "claim_c61c483f3fc04bfe91bba8681b7036e1",
+      "statement": "Title state is split: the create request freezes createTitle before the first create call, remoteTitle records the last title Atrium confirmed, and later renames are reconciled through the metadata update route so the object is not re-created.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0007-active-guides-and-title-synchronization.md",
+          "version": "repo-file-v1:sha256:1eb312373ea35843688da98921131d6496da4a59fb807df6d9993d14683f36f6"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_efe2a9a918dc4a1ebd9d281338be6604",
+      "statement": "Browser OAuth tokens live only in trusted extension storage and Mac tokens in Keychain; content scripts, native messages, and logs never receive tokens, and OAuth and Atrium calls run only in trusted extension or native contexts.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:f75755f9305f1c70d351da67c1ec8d0588cb292ca66ae4ade9bb38ccfa74cbff"
+        },
+        {
+          "resource": "repo://docs/adr/0006-production-atrium-boundary.md",
+          "version": "repo-file-v1:sha256:dfe26cb8ee833259d3f19c0c819e932ba7a05eafd032d1923d9af78ba98c53e1"
+        }
+      ]
+    },
+    {
+      "id": "claim_30c3f466f4404256a0aae04776aba239",
+      "statement": "The native publication outbox uses filesystem storage with the same phase model and idempotency rules as the browser IndexedDB outbox, so one publication model is implemented by both platforms.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativePublishing.swift",
+          "version": "repo-file-v1:sha256:44fae6425cc147b1f2a8c4a94556f1664f8e20082be690e8118117b3de5898be"
+        },
+        {
+          "resource": "repo://docs/adr/0003-durable-atrium-publication.md",
+          "version": "repo-file-v1:sha256:a55133c085fbcfbc3369f2746658be10222a6d94d450c2b30f7cf0f32bfb0b74"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7092500e8c840849d07bdd210be3d32",
+      "statement": "Focused tests cover the browser trust boundary, restart recovery, bounded native-bridge forwarding, and publication resume, and the Swift tests cover native recorder persistence, secure-field behavior, redaction golden output, and shared fixture decoding.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/test/database-restart.test.ts",
+          "version": "repo-file-v1:sha256:40b047d6066d1629e6a6a8d3fe4e11873249b17b9e4732ef6e159dbb10e425ae"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/native-bridge-service.test.ts",
+          "version": "repo-file-v1:sha256:164df07556543b988545c71b2f25754c1fdd87b409ddaf4a8b39784020c482bc"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/publication-service.test.ts",
+          "version": "repo-file-v1:sha256:3541f45b17fe12a86111b495de4dab2405bbfe8297fa201431bd766cff5a8044"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/recorder-service.test.ts",
+          "version": "repo-file-v1:sha256:e1055505ece28f79a7c242aa42a7e0d1b2f78f058519cec811dfbd45bbe7b8c7"
+        },
+        {
+          "resource": "repo://apps/macos/Tests/AtriumCaptureContractsTests/ContractFixtureTests.swift",
+          "version": "repo-file-v1:sha256:67148a35aa4feeb342c0d9f0832fea689ff9d029d6d341ffd34448947e6678b8"
+        },
+        {
+          "resource": "repo://apps/macos/Tests/AtriumCaptureCoreTests/NativeRecorderTests.swift",
+          "version": "repo-file-v1:sha256:d240376b75c98271a4e4564721a54e465e1844c78ef969bc25f66102b78094ee"
+        },
+        {
+          "resource": "repo://apps/macos/Tests/AtriumCaptureMacPlatformTests/RedactionGoldenTests.swift",
+          "version": "repo-file-v1:sha256:237e9957f4d5ffffbf8a983946511c6b034a5a585a269021b27c501a67ae67fa"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:17:23.535Z"
+  }
+}
