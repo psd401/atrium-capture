@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:b9b100bd1a286c005ad06482646e68327c0d1644fce7f7a6d194da29f402847b",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "c9c4b77a-08e2-4e19-aaaa-96923e28cff0",
+      "gitHead": "43c84713086fef37b64d9acc294ca7762d776ee4",
+      "sourceFingerprint": "sha256:98d4f4add1cc677879cf15502367eca251bdc55c2b5bbf5a6e1e70aef3556eb1"
+    },
+    "/openwiki/browser/recorder.md": {
+      "pageVersion": "sha256:622ff7def175dc124bcea81b24ccea56be61e3fa3785c9b6b7bacd85fecb8b1b",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "c9c4b77a-08e2-4e19-aaaa-96923e28cff0",
+      "gitHead": "43c84713086fef37b64d9acc294ca7762d776ee4",
+      "sourceFingerprint": "sha256:98d4f4add1cc677879cf15502367eca251bdc55c2b5bbf5a6e1e70aef3556eb1"
+    },
+    "/openwiki/browser/review-and-redaction.md": {
+      "pageVersion": "sha256:497a77bd9e04326f4ba923ff0c089b9af892947fd12d493fc936618a0df56fce",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "c9c4b77a-08e2-4e19-aaaa-96923e28cff0",
+      "gitHead": "43c84713086fef37b64d9acc294ca7762d776ee4",
+      "sourceFingerprint": "sha256:98d4f4add1cc677879cf15502367eca251bdc55c2b5bbf5a6e1e70aef3556eb1"
+    },
+    "/openwiki/contracts/atrium-publication.md": {
+      "pageVersion": "sha256:df1a8236906678aa5a5cec163b08c65b1b621d1b86cc0ded31f8caa3d1a90ff0",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "c9c4b77a-08e2-4e19-aaaa-96923e28cff0",
+      "gitHead": "43c84713086fef37b64d9acc294ca7762d776ee4",
+      "sourceFingerprint": "sha256:98d4f4add1cc677879cf15502367eca251bdc55c2b5bbf5a6e1e70aef3556eb1"
+    }
+  }
+}
