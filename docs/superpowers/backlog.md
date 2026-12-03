@@ -11,6 +11,15 @@ Spec: `specs/2026-10-14-ai-guide-writer-design.md`. Metadata only in this
 iteration. Atrium side: psd401/aistudio#1938 (scope migration plus provider
 and first-party grant registration).
 
+psd401/aistudio#1938 merged into aistudio `dev` on 2026-11-01 (merge commit
+`20981b3`). That completes the first step under "Needs from an Atrium admin"
+in the PR #48 body. Both clients request `assistants:execute` at every sign-in
+(`ATRIUM_OAUTH_SCOPES` in `packages/atrium-client/src/live-gateway.ts`,
+`atriumOAuthScopes` in `ProductionNativeAtriumGateway.swift`). The PR #48
+review notes that sign-in could fail for every user if Atrium rejects a scope
+it does not know. Before merging PR #48, confirm that production Atrium runs a
+build that includes `20981b3`.
+
 Follow-up, vision input: Atrium's temporary-attachment staging route accepts
 only the NextAuth session cookie and feeds files into repository ingestion.
 An aistudio change is needed before a bearer client can hand screenshots to
@@ -83,5 +92,10 @@ written.
 - Browser OAuth: register the authoritative Chrome Web Store callback and
   `chrome-extension://` origin at Atrium (July 26 mismatch).
 - Mac: Developer ID signing credentials and MDM ring acceptance.
-- Item 1: create the Capture Guide Writer assistant and add the execute scope
-  to both client allowlists.
+- Item 1: create the Capture Guide Writer assistant. The execute scope
+  allowlist change merged into aistudio `dev` as psd401/aistudio#1938 on
+  2026-11-01.
+- Item 1: a written privacy decision that model execution at Atrium may
+  receive accessible names, page titles, and window titles. The PR #48 review
+  (2026-10-15) asks for that decision, or for a code change that drops those
+  fields or requires explicit opt-in. Open as of 2026-12-03.
