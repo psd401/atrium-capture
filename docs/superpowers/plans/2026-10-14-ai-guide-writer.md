@@ -760,7 +760,7 @@ describe('buildGuideWriterRequest', () => {
     const session = fixtureSession();
     const first = session.steps[0];
     if (first?.target?.browser) {
-      first.target.browser.origin = 'http://10.0.0.5:8080';
+      first.target.browser.origin = 'http://<private-ipv4-address>:8080'; // any RFC 1918 address
     }
     expect(buildGuideWriterRequest(session).steps[0]?.origin).toBeUndefined();
   });
