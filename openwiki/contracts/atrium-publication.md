@@ -5,7 +5,7 @@ description: Describes the capability-gated Atrium gateway, OAuth PKCE and clien
 tags: [atrium, oauth, pkce, outbox, idempotency, title-sync, gateway]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:17:23.535Z
+    at: 2026-12-07T08:17:07.528Z
 sources:
   - id: openwiki-source-8335db1f7c418dc0124cf096
     resource: repo://apps/browser-extension/entrypoints/background.ts
