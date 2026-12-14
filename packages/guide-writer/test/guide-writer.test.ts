@@ -108,7 +108,7 @@ describe('buildGuideWriterRequest', () => {
     const session = fixtureSession();
     const first = session.steps[0];
     if (first?.target?.browser) {
-      first.target.browser.origin = 'http://10.0.0.5:8080';
+      first.target.browser.origin = 'http://10.0.0.5:8080'; // docs-boundary: allow (filter test input)
     }
     expect(buildGuideWriterRequest(session).steps[0]?.origin).toBeUndefined();
   });

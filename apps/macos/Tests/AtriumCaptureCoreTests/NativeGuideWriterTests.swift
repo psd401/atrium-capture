@@ -29,7 +29,7 @@ final class NativeGuideWriterTests: XCTestCase {
             policy: session.policy.with(sourceURLRetention: .full),
             steps: [
                 session.steps[0].with(target: session.steps[0].target?.with(
-                    browser: browser(origin: "https://[fd00::1]/")
+                    browser: browser(origin: "https://[fd00::1]/") // docs-boundary: allow
                 )),
                 session.steps[1].with(target: session.steps[1].target?.with(
                     browser: browser(origin: "https://[2001:db8::5]/")

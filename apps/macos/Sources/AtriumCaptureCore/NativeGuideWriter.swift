@@ -150,8 +150,8 @@ public enum NativeGuideWriter {
         if let mapped = mappedIPv4Bytes(hostname) {
             return isLocalIPv4(first: mapped.0, second: mapped.1)
         }
-        // IPv6 loopback (::1), unspecified (::), unique-local (fc00::/7), and
-        // link-local (fe80::/10) literals, mirroring isLocalNetworkHostLiteral
+        // IPv6 loopback (::1), unspecified (::), unique-local (fc00::/7), and // docs-boundary: allow
+        // link-local (fe80::/10) literals, mirroring isLocalNetworkHostLiteral // docs-boundary: allow
         // in packages/atrium-client/src/index.ts.
         if hostname == "::" || hostname == "::1" { return true }
         for prefix in ["fc", "fd", "fe8", "fe9", "fea", "feb"] where hostname.hasPrefix(prefix) {
