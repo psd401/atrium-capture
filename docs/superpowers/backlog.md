@@ -5,7 +5,7 @@ spec under `docs/superpowers/specs/` before implementation. When work on a
 nearby part of the codebase makes one of these cheap, pick it up in that PR
 and note it here.
 
-## 1. AI guide writer (PR open)
+## 1. AI guide writer
 
 Spec: `specs/2026-10-14-ai-guide-writer-design.md`. Metadata only in this
 iteration. Atrium side: psd401/aistudio#1938 (scope migration plus provider
@@ -17,8 +17,9 @@ in the PR #48 body. Both clients request `assistants:execute` at every sign-in
 (`ATRIUM_OAUTH_SCOPES` in `packages/atrium-client/src/live-gateway.ts`,
 `atriumOAuthScopes` in `ProductionNativeAtriumGateway.swift`). The PR #48
 review notes that sign-in could fail for every user if Atrium rejects a scope
-it does not know. Before merging PR #48, confirm that production Atrium runs a
-build that includes `20981b3`.
+it does not know. On 2026-12-14 production Atrium's OpenID discovery document
+(`/.well-known/openid-configuration`) listed `assistants:execute` in
+`scopes_supported`, so the scope is known there.
 
 Follow-up, vision input: Atrium's temporary-attachment staging route accepts
 only the NextAuth session cookie and feeds files into repository ingestion.
@@ -87,7 +88,7 @@ guides. Explicit opt-in, local only, nothing leaves the device before review.
 Depends on 1 and 4. Needs a district privacy decision before a spec is
 written.
 
-## Non-code blockers (owner: Kris or Atrium admin)
+## Non-code blockers (owner: the CIO or an Atrium admin)
 
 - Browser OAuth: register the authoritative Chrome Web Store callback and
   `chrome-extension://` origin at Atrium (July 26 mismatch).

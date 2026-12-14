@@ -3099,7 +3099,7 @@ Record the PR URL in the atrium-capture journal entry.
 **Files:**
 
 - Modify: `docs/superpowers/backlog.md` (item 1 status)
-- Modify: `/Users/HerberR_1/code/claudefeaturemaintenance/journal/atriumcapture/2026-10-14-d3271cc9.md` (append outcome)
+- Modify: the session journal outside this repo (append outcome)
 - Modify: `docs/milestones.md` if it tracks shipped features (read it first)
 
 - [ ] **Step 1: Run the full gate**
@@ -3113,7 +3113,7 @@ Dispatch a reviewer (`claude-sonnet-5`, read-only) on `git diff main...feature/a
 
 - [ ] **Step 3: Backlog and journal**
 
-In `docs/superpowers/backlog.md` change item 1's heading to "AI guide writer (PR open)" and add the aistudio PR link. Append to the journal: what shipped, the metadata-only decision, the `assistants:execute` versus per-assistant scope question, and what remains for Kris (import the assistant, set the id in policy, merge the aistudio migration).
+In `docs/superpowers/backlog.md` change item 1's heading to "AI guide writer (PR open)" and add the aistudio PR link. Append to the journal: what shipped, the metadata-only decision, the `assistants:execute` versus per-assistant scope question, and what remains for the CIO (import the assistant, set the id in policy, merge the aistudio migration).
 
 ```bash
 git add docs/superpowers/backlog.md
