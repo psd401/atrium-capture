@@ -84,14 +84,26 @@ export function serializeGuideWriterRequest(request: GuideWriterRequest): string
 }
 
 export function parseGuideSuggestionText(text: string): unknown {
-  const trimmed = text.trim();
-  const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
-  const candidate = fenced?.[1] ?? trimmed;
+  const candidate = unfence(text.trim());
   try {
     return JSON.parse(candidate) as unknown;
   } catch {
     throw new GuideSuggestionError('suggestion_not_json');
   }
+}
+
+// Strips one Markdown code fence (``` or ```json) around the whole reply.
+// String slicing instead of a regex: a fence pattern with \s* on both sides of
+// a lazy body backtracks polynomially on long runs of spaces in model output.
+function unfence(text: string): string {
+  if (text.length < 6 || !text.startsWith('```') || !text.endsWith('```')) {
+    return text;
+  }
+  let inner = text.slice(3, -3);
+  if (inner.slice(0, 4).toLowerCase() === 'json') {
+    inner = inner.slice(4);
+  }
+  return inner.trim();
 }
 
 export function validateGuideSuggestion(

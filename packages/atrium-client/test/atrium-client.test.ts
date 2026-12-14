@@ -363,6 +363,28 @@ describe('durable publishing outbox', () => {
 
     expect(markdown).toContain('## Step 1: Open the \\*Settings\\* pane\\\\');
   });
+
+  it('keeps a multi-line suggested step title on its heading line', async () => {
+    const fixture = await makeFixture();
+    fixture.session.steps[0]!.instruction.title = 'Open the form\n\n# Injected\r\nheading';
+    const gateway = new MockAtriumGateway();
+    const jobs = new MemoryJobStore();
+    const publisher = new DurablePublisher(
+      gateway,
+      jobs,
+      new MemorySource(fixture.session, fixture.assets),
+      tickingClock(),
+    );
+    const job = await publisher.enqueue(fixture.session, { idFactory: () => JOB_ID });
+    const ready = await publisher.resume(job.jobId);
+
+    const markdown = generateMarkdown(fixture.session, ready, gateway);
+    const lines = markdown.split('\n');
+
+    expect(lines).toContain('## Step 1: Open the form \\# Injected heading');
+    expect(lines.some((line) => line.startsWith('# '))).toBe(false);
+    expect(markdown).not.toContain('\r');
+  });
 });
 
 describe('capture source provenance', () => {

@@ -180,6 +180,17 @@ describe('validateGuideSuggestion', () => {
     expect(parseGuideSuggestionText('```json\n' + json + '\n```')).toEqual(fixtureSuggestion());
     expect(() => parseGuideSuggestionText('Here is your guide:')).toThrow(GuideSuggestionError);
   });
+
+  it('unfences a bare or uppercase JSON fence and stays fast on long runs of spaces', () => {
+    const json = JSON.stringify(fixtureSuggestion());
+    expect(parseGuideSuggestionText('```\n' + json + '\n```')).toEqual(fixtureSuggestion());
+    expect(parseGuideSuggestionText('  ```JSON ' + json + ' ```  ')).toEqual(fixtureSuggestion());
+    const started = performance.now();
+    expect(() => parseGuideSuggestionText('```' + ' '.repeat(100_000) + 'x')).toThrow(
+      GuideSuggestionError,
+    );
+    expect(performance.now() - started).toBeLessThan(1_000);
+  });
 });
 
 describe('guide suggestion limit constants', () => {

@@ -581,7 +581,7 @@ export function generateMarkdown(
   for (const step of session.steps) {
     lines.push(
       step.instruction.title
-        ? `## Step ${step.sequence + 1}: ${escapeMarkdown(step.instruction.title)}`
+        ? `## Step ${step.sequence + 1}: ${escapeMarkdown(singleLine(step.instruction.title))}`
         : `## Step ${step.sequence + 1}`,
       '',
       escapeMarkdown(step.instruction.editedText ?? step.instruction.generatedText),
@@ -731,6 +731,13 @@ function normalizeError(error: unknown): LastError {
     };
   }
   return { code: 'network_error', message: 'Atrium request failed.', retryable: true };
+}
+
+// A heading is one line. A title with a line break would end the heading and
+// start new Markdown blocks, so each run of line breaks becomes one space, as
+// the Mac publisher's escapeStepTitle does.
+function singleLine(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ');
 }
 
 function escapeMarkdown(value: string): string {
