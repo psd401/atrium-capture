@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:497a77bd9e04326f4ba923ff0c089b9af892947fd12d493fc936618a0df56fce",
+  "claims": [
+    {
+      "id": "claim_2385bb1435af434c9be7ba6460f9dce8",
+      "statement": "The editor-model reducer applies review edits as pure functions over an AtriumCaptureSession; step edits require the session to be in Review, except manual insert, which is also allowed in Publishable and reopens review.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:89c6985c33215b0f72ff5775e6f7f3518e349ee10c84c5398b7012c4439916da"
+        }
+      ]
+    },
+    {
+      "id": "claim_8be5bd5b52564e6c8703ec58cb19c000",
+      "statement": "Every successful step edit bumps the session revision, sets state to Review and reviewStatus to InReview, while title edits do not reopen review and are allowed in any state.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:89c6985c33215b0f72ff5775e6f7f3518e349ee10c84c5398b7012c4439916da"
+        },
+        {
+          "resource": "repo://packages/editor-model/test/editor-model.test.ts",
+          "version": "repo-file-v1:sha256:6bccb22ed7f22f4d201b087ad2c801e996570a9b4a46358840b161873b77b4cf"
+        }
+      ]
+    },
+    {
+      "id": "claim_f820f37c1e30490691fefd71f7d30030",
+      "statement": "Adding or removing an annotation on a step that is Approved resets that step's privacy review to NotReviewed, so approval always refers to the current pixels.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:89c6985c33215b0f72ff5775e6f7f3518e349ee10c84c5398b7012c4439916da"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2cfbeb1c06648958d987bf1d9e8e94b",
+      "statement": "A step is sensitive when its action is input or its privacyReview is flagged; a sensitive step with a screenshot requires a redaction annotation covering its flagged region, and reviewIssues reports sensitive_region_unredacted until one exists.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:89c6985c33215b0f72ff5775e6f7f3518e349ee10c84c5398b7012c4439916da"
+        }
+      ]
+    },
+    {
+      "id": "claim_9def963176f849c680243896390040ff",
+      "statement": "Only annotations of kind redaction satisfy the sensitive-region gate; blur and mosaic annotations never count as coverage.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/sidepanel/App.tsx",
+          "version": "repo-file-v1:sha256:2b93e2aa3049131bf01cc57b950fb0eace52747442412eb2a48a2fdda622b807"
+        },
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:89c6985c33215b0f72ff5775e6f7f3518e349ee10c84c5398b7012c4439916da"
+        },
+        {
+          "resource": "repo://packages/editor-model/test/editor-model.test.ts",
+          "version": "repo-file-v1:sha256:6bccb22ed7f22f4d201b087ad2c801e996570a9b4a46358840b161873b77b4cf"
+        }
+      ]
+    },
+    {
+      "id": "claim_f19b7df7860d471eaff5bca18aff3fc6",
+      "statement": "canFinalizeReview is true only when the session state is Review and reviewIssues is empty; approve_step refuses sensitive steps without a covering redaction, and approve_clear_steps leaves uncovered sensitive steps unapproved.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:89c6985c33215b0f72ff5775e6f7f3518e349ee10c84c5398b7012c4439916da"
+        },
+        {
+          "resource": "repo://packages/editor-model/test/editor-model.test.ts",
+          "version": "repo-file-v1:sha256:6bccb22ed7f22f4d201b087ad2c801e996570a9b4a46358840b161873b77b4cf"
+        }
+      ]
+    },
+    {
+      "id": "claim_699ba51b75674b1d92ade3d3fe2b8416",
+      "statement": "Command idempotency is enforced in the repository: applyEditorCommand and finalizeReview check a commands receipt store by commandId and return the current session without reapplying when the receipt exists, making retries safe across restarts.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/editor-service.test.ts",
+          "version": "repo-file-v1:sha256:fcf5701679ca597afde6922c5b904e6555c291ab76bb75e6ee065f8c10a2e35e"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5430f4465b54c07922be688b9964166",
+      "statement": "Title renames of a guide that already has a publish job freeze the job's create title on first update, while other content edits after a publish job exists are rejected with guide_content_frozen_after_publish.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/editor-service.test.ts",
+          "version": "repo-file-v1:sha256:fcf5701679ca597afde6922c5b904e6555c291ab76bb75e6ee065f8c10a2e35e"
+        }
+      ]
+    },
+    {
+      "id": "claim_405306953ce54d5abc261f512be42292",
+      "statement": "EditorService serializes editor commands and finalization on a single task queue, and finalize returns the existing session when a receipt for its commandId exists before flattening any screenshot.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/editor-service.ts",
+          "version": "repo-file-v1:sha256:9bf9a5ccf03aea850e553e59d1838f506c34d92944b4b14764208fb067a5ead8"
+        }
+      ]
+    },
+    {
+      "id": "claim_485f1eba50d848d788d2146f1a799d07",
+      "statement": "Finalization rejects with privacy_review_incomplete unless canFinalizeReview holds, and flattens only screenshot steps whose source asset is raw_local, redacted_local, or publishable_local, skipping assets already publishable_local.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/editor-service.ts",
+          "version": "repo-file-v1:sha256:9bf9a5ccf03aea850e553e59d1838f506c34d92944b4b14764208fb067a5ead8"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/editor-service.test.ts",
+          "version": "repo-file-v1:sha256:fcf5701679ca597afde6922c5b904e6555c291ab76bb75e6ee065f8c10a2e35e"
+        }
+      ]
+    },
+    {
+      "id": "claim_bacc987e7d594d6197e5a6766a99f057",
+      "statement": "CaptureRepository.finalizeReview commits derivatives, the publishable state transition, the step asset repointing, the command receipt, and (under delete_after_flatten) the raw blob deletion and raw asset tombstone in one IndexedDB transaction, after re-checking the expected revision and the review gate.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_41e6a23ce9be4ae6a3c7fe27ec5975ca",
+      "statement": "Under delete_after_submit the raw asset stays raw_local and is retained locally, but it is never marked publishable and the publication client selects only publishable_local assets for upload.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/test/editor-service.test.ts",
+          "version": "repo-file-v1:sha256:fcf5701679ca597afde6922c5b904e6555c291ab76bb75e6ee065f8c10a2e35e"
+        },
+        {
+          "resource": "repo://docs/adr/0002-flattening-and-raw-retention.md",
+          "version": "repo-file-v1:sha256:caeb77df74397e645150fe61d721a7b4da62d6b504fb6a7451686a9fdf8dc92c"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:9c865c2b1ceb5bea70f3055e7992776e4080bc53522dd4720bbf44415459a695"
+        }
+      ]
+    },
+    {
+      "id": "claim_a16a0d41c617452a95a52f38a499a36b",
+      "statement": "The background editor.finalize handler selects delete_after_flatten when the session policy or the managed policy requests it and otherwise uses delete_after_submit, and it refuses to finalize when the managed policy is invalid.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        }
+      ]
+    },
+    {
+      "id": "claim_e62859a495c24ed7b53bd7c86e7beca6",
+      "statement": "The editor.command, editor.finalize, and editor.asset message handlers reject senders that are not extension contexts, so recorded page content cannot edit, finalize, or read session assets.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfb6b8feadbf4c90acd35c32b14e34d8",
+      "statement": "flattenImage renders the crop first, then non-redaction annotations in array order, then opaque redactions last, so no later annotation effect can alter or reveal pixels under a redaction.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/image-renderer.ts",
+          "version": "repo-file-v1:sha256:1ba9e87f9ef945d1dc40ee0b1266d912cde85183eab137719e84bd7070af6cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_409181a9dd624552b67b9c5a28fa42f6",
+      "statement": "renderRedaction fills the integer-snapped redaction rectangle with an opaque color using source-over compositing and globalAlpha 1, with a default color of #111827.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/image-renderer.ts",
+          "version": "repo-file-v1:sha256:1ba9e87f9ef945d1dc40ee0b1266d912cde85183eab137719e84bd7070af6cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5554346b291448ebfda98b99b16842d",
+      "statement": "flattenImage re-encodes the output as a new PNG from a canvas and then rejects the export with export_contains_source_metadata if the PNG contains eXIf, iTXt, tEXt, tIME, or zTXt chunks, and returns the output SHA-256 and pixel dimensions.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/image-renderer.ts",
+          "version": "repo-file-v1:sha256:1ba9e87f9ef945d1dc40ee0b1266d912cde85183eab137719e84bd7070af6cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_df1d0b74e6e54df4bc9fd7137b5170eb",
+      "statement": "pngChunkTypes validates the PNG signature, chunk bounds, the presence of IEND, and the absence of trailing bytes after IEND, and fails the export on malformed input.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/image-renderer.ts",
+          "version": "repo-file-v1:sha256:1ba9e87f9ef945d1dc40ee0b1266d912cde85183eab137719e84bd7070af6cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a1f2d0d939147e5962157500f792567",
+      "statement": "Blur renders an 8px blurred copy of the covered region and mosaic averages 10px blocks, both as visual annotations that are not a substitute for opaque redaction.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/image-renderer.ts",
+          "version": "repo-file-v1:sha256:1ba9e87f9ef945d1dc40ee0b1266d912cde85183eab137719e84bd7070af6cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_f56d3572074c47bba5b8b681e5efc83e",
+      "statement": "The sensitive region geometry is the step's target bounds scaled by devicePixelRatio, or by the macOS backingScaleFactor when no browser pixel ratio is present, and the side panel offers an Add suggested redaction action that creates a redaction annotation at that geometry.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/sidepanel/App.tsx",
+          "version": "repo-file-v1:sha256:2b93e2aa3049131bf01cc57b950fb0eace52747442412eb2a48a2fdda622b807"
+        },
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:89c6985c33215b0f72ff5775e6f7f3518e349ee10c84c5398b7012c4439916da"
+        }
+      ]
+    },
+    {
+      "id": "claim_4112933d768b4b31887b49a34607145f",
+      "statement": "The side panel disables Prepare publishable images while any review issue remains, and it shows the raw-retention note that raw originals never enter the outbox.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/sidepanel/App.tsx",
+          "version": "repo-file-v1:sha256:2b93e2aa3049131bf01cc57b950fb0eace52747442412eb2a48a2fdda622b807"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b2394f073ed45e1a41b5da62af484a2",
+      "statement": "The golden redaction test bundles image-renderer.ts, flattens a synthetic PNG carrying an injected tEXt source marker, decodes the exported bytes, and asserts the marker is absent, the forbidden metadata chunks are absent, the output size matches, and every redacted pixel equals the golden RGBA value.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/test/goldens/redaction-export-v1.json",
+          "version": "repo-file-v1:sha256:6207a19bf2c011cefc6c88ae2ef0fbb96c66de7228256d40cf54e3e7e9ba9550"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/image/redaction-golden.pw.ts",
+          "version": "repo-file-v1:sha256:3b168e07356a1895595e9c12e75f01b074e03a5bbe1aa81999cf55e5d6ff8f7f"
+        }
+      ]
+    },
+    {
+      "id": "claim_815220392a8e4cfcb34ed14ae73b2c39",
+      "statement": "The redaction golden fixture pins a 10 by 6 output, 12 redacted pixels, and redaction RGBA value [17, 24, 39, 255], and screenshot editing requires such golden tests to prove redactions are irreversible in exported bytes.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/test/goldens/redaction-export-v1.json",
+          "version": "repo-file-v1:sha256:6207a19bf2c011cefc6c88ae2ef0fbb96c66de7228256d40cf54e3e7e9ba9550"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/image/redaction-golden.pw.ts",
+          "version": "repo-file-v1:sha256:3b168e07356a1895595e9c12e75f01b074e03a5bbe1aa81999cf55e5d6ff8f7f"
+        }
+      ]
+    },
+    {
+      "id": "claim_273f95344f8741608dc00684825d9782",
+      "statement": "SerializedScreenshotCapture accepts only PNG data URLs, rate-limits captures to at least 650 milliseconds apart, and prepares each raw screenshot with its SHA-256 and pixel dimensions before it is stored as a raw asset.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/screenshot.ts",
+          "version": "repo-file-v1:sha256:33a97d613cb2816fdeb2241f212b829aee907748a9892a8e804f75e8f21da4a2"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ec61274251a4b158112ba267ff952ce",
+      "statement": "The editor.asset preview returns a data URL only for non-deleted assets, so the review screen does not display raw bytes after a raw asset has been tombstoned.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/sidepanel/App.tsx",
+          "version": "repo-file-v1:sha256:2b93e2aa3049131bf01cc57b950fb0eace52747442412eb2a48a2fdda622b807"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/editor-service.ts",
+          "version": "repo-file-v1:sha256:9bf9a5ccf03aea850e553e59d1838f506c34d92944b4b14764208fb067a5ead8"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:17:23.535Z"
+  }
+}

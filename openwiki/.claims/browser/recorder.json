@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:622ff7def175dc124bcea81b24ccea56be61e3fa3785c9b6b7bacd85fecb8b1b",
+  "claims": [
+    {
+      "id": "claim_9d6d4e4ddeb2490b85ad82702c8f590f",
+      "statement": "The content script never sends a typed field value: input and select events carry only an action and a target descriptor, and elements that privacy classification denies (password type or credential/one-time-code autocomplete) are skipped before any message is sent.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/recorder.content.ts",
+          "version": "repo-file-v1:sha256:f9ab24bace6b44ef532a2288b403343772b6ebdc20a85e754a08d6fd302aca4f"
+        },
+        {
+          "resource": "repo://packages/privacy/src/index.ts",
+          "version": "repo-file-v1:sha256:d3d07a15566d4905948d3822bd07e7049bbd0b7b633529791ceddb9217e06ce1"
+        },
+        {
+          "resource": "repo://packages/privacy/test/privacy.test.ts",
+          "version": "repo-file-v1:sha256:97d67be43f2b79e519f0c2aeb1b0ae9e54a684943e310ca6ebe69bee6362be52"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a09080177674046a33850d1ad16ad2c",
+      "statement": "Every runtime message is validated by the validator compiled from message.schema.json before any handler runs, and messages that fail validation are ignored.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/message.schema.json",
+          "version": "repo-file-v1:sha256:3ad102c28cd93a7d7c9c5622481cb30ed8224f6061759fa24941a58cdbf56d32"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/messages.ts",
+          "version": "repo-file-v1:sha256:cfb92a0ead00bc20f89484dd90124ff6263552dd670807f25847f47771680c81"
+        },
+        {
+          "resource": "repo://scripts/generate-extension-message-validator.mjs",
+          "version": "repo-file-v1:sha256:d2e2e93b435617b4b05dafa9e4245761a7deddb3130b7d13b60eacfb53779b8e"
+        }
+      ]
+    },
+    {
+      "id": "claim_bed0fb3bb40f441486df2844fbeaf929",
+      "statement": "Privileged message kinds (recorder commands, snapshots, editor, publisher, diagnostics, and native-bridge controls) are rejected unless the sender URL is inside the extension origin, so content scripts cannot control or read the recorder.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        }
+      ]
+    },
+    {
+      "id": "claim_105bed24b3bb4f37917aa17e8bd688c4",
+      "statement": "A capture event is accepted only from the top frame of a tab with a known id and window whose URL passes managed site access; the origin and path stored for the step come from the trusted sender tab URL, not from the payload.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/recorder-service.test.ts",
+          "version": "repo-file-v1:sha256:e1055505ece28f79a7c242aa42a7e0d1b2f78f058519cec811dfbd45bbe7b8c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f0e357042c94cf3add42dc04d3684c7",
+      "statement": "The stored location retention is the stricter of the session policy and the current managed policy (none < origin < full), with query strings and fragments never stored, and no browser location is kept under none retention.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/recorder-service.test.ts",
+          "version": "repo-file-v1:sha256:e1055505ece28f79a7c242aa42a7e0d1b2f78f058519cec811dfbd45bbe7b8c7"
+        },
+        {
+          "resource": "repo://packages/privacy/src/index.ts",
+          "version": "repo-file-v1:sha256:d3d07a15566d4905948d3822bd07e7049bbd0b7b633529791ceddb9217e06ce1"
+        }
+      ]
+    },
+    {
+      "id": "claim_dad51c7f1e5e4311948d90f62fd6fa45",
+      "statement": "RecorderService runs recorder commands, content-state queries, and capture events through one SerialTaskQueue in enqueue order, so a later task never overtakes an earlier one even if it would finish faster.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        },
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        },
+        {
+          "resource": "repo://packages/capture-core/test/capture-core.test.ts",
+          "version": "repo-file-v1:sha256:9647586ed54d9d9f776a6950890a1ac04da6685fb9eca263393952212e8ab3c9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e08f809a163e4ce285c7e18038867a67",
+      "statement": "An event is acknowledged to the content script only after its receipt is returned from the IndexedDB transaction that committed it; the session update, any raw screenshot asset, and the event receipt are written in one readwrite transaction.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        }
+      ]
+    },
+    {
+      "id": "claim_91c357f7a00c46c99c84f0f132ee3003",
+      "statement": "Receipts are keyed by eventId, so a replayed event returns its stored receipt without changing the session, which makes content-script retries after a service-worker stop idempotent.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/database-restart.test.ts",
+          "version": "repo-file-v1:sha256:40b047d6066d1629e6a6a8d3fe4e11873249b17b9e4732ef6e159dbb10e425ae"
+        }
+      ]
+    },
+    {
+      "id": "claim_0898cca9023e4322a13c87d505c1f0cb",
+      "statement": "Recording state is persisted in IndexedDB (an active-session pointer in the meta store plus session, receipt, and asset stores), so a recording survives a service-worker restart and the next event resumes in the same session with its state unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/database-restart.test.ts",
+          "version": "repo-file-v1:sha256:40b047d6066d1629e6a6a8d3fe4e11873249b17b9e4732ef6e159dbb10e425ae"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a9c7ab245f54cb7ab3c52eed7907f26",
+      "statement": "Session transitions are limited to recording to paused (pause), paused to recording (resume), and recording or paused to review (stop); other commands leave the session unchanged, and finalization moves review to publishable and submission moves publishable to submitted.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        },
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        }
+      ]
+    },
+    {
+      "id": "claim_714540fbaee447e2928330c250d54ef3",
+      "statement": "A new guide cannot be started, and an active guide cannot be switched away from, while a recording or paused session is active; a recording or paused session cannot be reactivated.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/database-restart.test.ts",
+          "version": "repo-file-v1:sha256:40b047d6066d1629e6a6a8d3fe4e11873249b17b9e4732ef6e159dbb10e425ae"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb976c6b1eaf40e9ae58daacb14dd35f",
+      "statement": "The IndexedDB schema is at version 4, and its upgrade path creates missing stores without discarding an existing active session, as verified by a test that upgrades a version-one database.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/database-restart.test.ts",
+          "version": "repo-file-v1:sha256:40b047d6066d1629e6a6a8d3fe4e11873249b17b9e4732ef6e159dbb10e425ae"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a8fec07410946268f20a34505ad242d",
+      "statement": "Duplicate clicks and navigations on the same target within 400 ms and 1,000 ms respectively are discarded as merged, consecutive same-target input within 1,250 ms updates the previous step, and an event whose timestamp precedes the previous step is never merged.",
+      "evidence": [
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        },
+        {
+          "resource": "repo://packages/capture-core/test/capture-core.test.ts",
+          "version": "repo-file-v1:sha256:9647586ed54d9d9f776a6950890a1ac04da6685fb9eca263393952212e8ab3c9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf67f8df9014403db19c4120f8898d6a",
+      "statement": "Steps are ordered by arrival at the worker: each new step's sequence is its array index at commit, and steps are not re-sorted by occurredAt.",
+      "evidence": [
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8884bbb6807463380a82d6b4848666c",
+      "statement": "Screenshots are captured only for events classified as newly recorded, excluding merged or ignored events and shortcut events, and visible-tab captures are serialized and spaced at least 650 ms apart; a capture failure records screenshot_capture_failed and the event is still recorded without an image.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/screenshot.ts",
+          "version": "repo-file-v1:sha256:33a97d613cb2816fdeb2241f212b829aee907748a9892a8e804f75e8f21da4a2"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/recorder-service.test.ts",
+          "version": "repo-file-v1:sha256:e1055505ece28f79a7c242aa42a7e0d1b2f78f058519cec811dfbd45bbe7b8c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_148065b8b24e40a8b5fb56bea102cd4c",
+      "statement": "Storage and step budgets are enforced by the worker: when asset bytes reach maxStorageBytes or the step count reaches maxSessionSteps the session pauses, an image that would exceed the storage budget is dropped before commit, and the triggering event is recorded as ignored.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/recorder-service.test.ts",
+          "version": "repo-file-v1:sha256:e1055505ece28f79a7c242aa42a7e0d1b2f78f058519cec811dfbd45bbe7b8c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea825ec3ee2d4837a031b5f74c1e3db3",
+      "statement": "The managed policy parser treats an empty managed object as valid and unconfigured with local defaults, and treats any configured policy as valid only when schemaVersion is 1 and every key, enum, bound, and origin pattern passes; otherwise it fails closed with allowedOrigins set to empty, sourceUrlRetention set to none, and issue codes recorded.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/managed-policy.ts",
+          "version": "repo-file-v1:sha256:2021f7bf9c4efe84803d5c9327ba57842496658fda62dafdeb4b3b464c355a9f"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/managed-policy.test.ts",
+          "version": "repo-file-v1:sha256:489a59023a7423adc4c72d72ad99382f84abf9e9ed0d88cc9f66e21c2909836f"
+        }
+      ]
+    },
+    {
+      "id": "claim_a528978a565341dd91682509a9801894",
+      "statement": "Managed policy bounds are maxStorageBytes from 16 MiB to 4 GiB (default 512 MiB), maxSessionSteps from 10 to 10,000 (default 1,000), origin lists of at most 1,000 entries made of bare http or https origins or *.domain wildcards, and UUID-formatted defaultCollectionId and atriumOAuthClientId.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/managed-policy.ts",
+          "version": "repo-file-v1:sha256:2021f7bf9c4efe84803d5c9327ba57842496658fda62dafdeb4b3b464c355a9f"
+        },
+        {
+          "resource": "repo://docs/browser-managed-policy.md",
+          "version": "repo-file-v1:sha256:a9a564289bfbec50485cfc98385566802ece2e6c8748736e433ec45a7b0594bf"
+        }
+      ]
+    },
+    {
+      "id": "claim_c70d9f7c83714a32830d935e3ffc8dcf",
+      "statement": "The Chrome-side managed storage schema is looser than the worker parser (it does not check origin patterns, UUID formats, or unknown keys), so the worker parser is the authoritative validation.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/public/managed-storage-schema.json",
+          "version": "repo-file-v1:sha256:d60e61f1797c8ffa063e5f05a610d6e369bdc0b4c258edf504a53111dd7666cb"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/managed-policy.ts",
+          "version": "repo-file-v1:sha256:2021f7bf9c4efe84803d5c9327ba57842496658fda62dafdeb4b3b464c355a9f"
+        }
+      ]
+    },
+    {
+      "id": "claim_8330fb0676614d6495dddb910e314f25",
+      "statement": "A managed storage read failure produces an invalid policy with managed_storage_unavailable, and starting or creating a recording with an invalid policy is refused with managed_policy_invalid while content sites are reported inactive.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/managed-policy.ts",
+          "version": "repo-file-v1:sha256:2021f7bf9c4efe84803d5c9327ba57842496658fda62dafdeb4b3b464c355a9f"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/recorder-service.test.ts",
+          "version": "repo-file-v1:sha256:e1055505ece28f79a7c242aa42a7e0d1b2f78f058519cec811dfbd45bbe7b8c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a9219077fda44429b7d597a658816bd",
+      "statement": "The recorder loads managed policy at each command, content-state query, and event rather than caching it, and a managed storage change broadcasts a refresh to all tabs; the constructor default parseManagedPolicy({}) is used only when no loader is injected, and production wiring injects ManagedPolicyProvider.load.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/recorder-service.ts",
+          "version": "repo-file-v1:sha256:d688e2acbb8f59c7c429efb82cc63fd0848edb938e66caa0833ab66d4778c00e"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1ad8dab46dd45d99eb790e23dc2d4e7",
+      "statement": "Site access is evaluated with deny patterns before allow patterns, and an absent allowedOrigins list allows every HTTP(S) origin.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/test/managed-policy.test.ts",
+          "version": "repo-file-v1:sha256:489a59023a7423adc4c72d72ad99382f84abf9e9ed0d88cc9f66e21c2909836f"
+        },
+        {
+          "resource": "repo://packages/privacy/src/index.ts",
+          "version": "repo-file-v1:sha256:d3d07a15566d4905948d3822bd07e7049bbd0b7b633529791ceddb9217e06ce1"
+        },
+        {
+          "resource": "repo://packages/privacy/test/privacy.test.ts",
+          "version": "repo-file-v1:sha256:97d67be43f2b79e519f0c2aeb1b0ae9e54a684943e310ca6ebe69bee6362be52"
+        }
+      ]
+    },
+    {
+      "id": "claim_563b9118e3304b06aff0b90b1c49e4e3",
+      "statement": "Input steps store only a generic instruction and a flagged privacy-review status, and the message boundary rejects payloads that carry a literal value or unexpected privileged fields such as accessToken.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/test/messages.test.ts",
+          "version": "repo-file-v1:sha256:39830fb258ec3e2f0bbb9054a1c3aee9feae31d9a29e4e568cb0fd6bb1ae8503"
+        },
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        }
+      ]
+    },
+    {
+      "id": "claim_b374563b78e14b7ea8693c4d2dc58472",
+      "statement": "The local health log keeps at most 100 content-free health codes, and diagnostics.clear-local-data deletes the entire IndexedDB capture database.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/entrypoints/background.ts",
+          "version": "repo-file-v1:sha256:63652d8b51ae85a334e419e826939a8fe585fb63c66c97a96aafaeecbadc494e"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:d35301d87d1ded64f89b9bd19a00259a6bb91a8324b2ee35b76e1553a23d17e5"
+        },
+        {
+          "resource": "repo://apps/browser-extension/test/database-restart.test.ts",
+          "version": "repo-file-v1:sha256:40b047d6066d1629e6a6a8d3fe4e11873249b17b9e4732ef6e159dbb10e425ae"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:17:23.535Z"
+  }
+}

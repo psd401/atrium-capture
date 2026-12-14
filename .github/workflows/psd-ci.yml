@@ -1,15 +1,12 @@
 name: PSD CI
 on:
+  # pull_request only: a check doesn't re-run after the merge (psd-dev-standards standards/06 §4, Runner minutes).
   pull_request:
-  push:
-    branches: [main]
 permissions:
   contents: read
 jobs:
   psd-ci:
-    # @main is deliberate: org-owned reusable; central bumps must propagate
-    # (psd-dev-standards standards/06). zizmor: ignore[unpinned-uses]
-    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@main # zizmor: ignore[unpinned-uses]
+    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@bf041d7e251023502d143a5af3b19bdf449ac65c # v1.22.4
     with:
       # Same checks as ci.yml browser-and-contracts, minus Playwright
       # (test:extension), browser packaging and the network-dependent bun audit.

@@ -14,6 +14,4 @@ jobs:
   security-scan:
     permissions:
       contents: read
-    # @main is deliberate: org-owned reusable; central bumps must propagate
-    # (psd-dev-standards standards/06). zizmor: ignore[unpinned-uses]
-    uses: PSD401/.github/.github/workflows/reusable-security-scan.yml@main # zizmor: ignore[unpinned-uses]
+    uses: PSD401/.github/.github/workflows/reusable-security-scan.yml@bf041d7e251023502d143a5af3b19bdf449ac65c # v1.22.4

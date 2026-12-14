@@ -1,8 +1,8 @@
 name: OpenWiki Update
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
+  # No push trigger: since PSD401/.github v1.2.1 the reusable skips push runs
+  # unless the caller passes run_on_push: true, so the Monday run rebuilds the wiki.
   schedule:
     - cron: '0 8 * * 1'
 jobs:
@@ -10,7 +10,7 @@ jobs:
     permissions:
       contents: write # rolling docs PR + self-merge; caller must grant (org default is read-only)
       pull-requests: write
-    uses: PSD401/.github/.github/workflows/reusable-openwiki.yml@main
+    uses: PSD401/.github/.github/workflows/reusable-openwiki.yml@bf041d7e251023502d143a5af3b19bdf449ac65c # v1.22.4
     with:
       base_branch: main
     secrets:
