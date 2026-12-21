@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e47c4b0b23ffdc093faae5157d14258a992bede880299ba856f4c9f77dffabc5",
+  "claims": [
+    {
+      "id": "claim_76974b328caf478283b9951533131073",
+      "statement": "Atrium Capture records meaningful browser workflow steps with screenshots, supports explicit review and irreversible redaction, and publishes reviewed content as durable private Atrium drafts; the Chrome extension is the first client and the native macOS app shares the same contracts and fixtures, with Atrium as the system of record.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:f75755f9305f1c70d351da67c1ec8d0588cb292ca66ae4ade9bb38ccfa74cbff"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:158b06f2029b460a277f34ad5bf27e71f0affa96bf48bd839f7acb15271d1e08"
+        }
+      ]
+    },
+    {
+      "id": "claim_e27308f6bdc64f3dbfe16b3160267dd6",
+      "statement": "The root check script chains format, OpenWiki check, lint, typecheck, contracts, messages, unit tests, build, extension tests, browser packaging, Swift tests and the license gate, and the security:audit, build:mac and verify:pilot scripts map to bun audit, scripts/build-macos-app.sh and scripts/verify-pilot-artifacts.mjs.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:344e183ba7f6397a63dc577586b7a7b3bf75c0c195728c5bc6d6e6686034a6e8"
+        }
+      ]
+    },
+    {
+      "id": "claim_731bae045ae04776b25040529fb406b6",
+      "statement": "The Chrome native messaging manifest template is at apps/macos/NativeMessaging/org.psd401.atrium_capture.json.in, while the native host executable source is under apps/macos/Sources/AtriumCaptureNativeHost/; the host reads length-prefixed messages, rejects invalid or oversized lengths, and answers with ACCEPTED_METADATA_ONLY responses.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/NativeMessaging/org.psd401.atrium_capture.json.in",
+          "version": "repo-file-v1:sha256:5bda9939693fc31bdceb456c218a07bbe5e26ed92606d057c3e13dfc8fedfc3d"
+        },
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureNativeHost/AtriumCaptureNativeHost.swift#L1-L50",
+          "version": "repo-lines-v1:sha256:ece9ef7afc387a99a07c7c1c9de7ca07a5fb50f3c95cc49e920958694e53e2a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkODI4MWRiOWFlNThkOGI4MjVmNjYzZTg3MWIzNDFmODlkMDhmYTdhZGZmNTBiZmMyNWFhYzJlNTIwZDliYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NGU1ZDRhZjc4ZjA2ODc5OGNhYjlkYmNlZGI2ZjhjNzZhMDgzMTNkMDYwYzg3NGQzNzc1ZmY0OTMxNTcwZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZGJiMjU4NDUzYzRhYjg4ZWE1NmVmNDExM2IzZWMwNzgwZDk5YjVkOTc3MTU3MDBiNGY2ZDY0Y2ZjZDYzMDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b102bbeea114ff9871953315b7e1c12",
+      "statement": "The pilot verifier bin fails closed: verify:pilot requires a browser distribution receipt that proves a signed, published, private PSD-only Chrome Web Store item whose extension ID, version and upload SHA-256 match the upload manifest, so it fails until those external receipts exist.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/verify-pilot-artifacts.mjs",
+          "version": "repo-file-v1:sha256:4347db55969c8eb76a0778a9d8e1e2fef694cf531fe6f12dca211c0868392e77"
+        }
+      ]
+    },
+    {
+      "id": "claim_de9a97fee6f248d6a29b676bbc42be7f",
+      "statement": "The verify:distribution command runs the same pilot verifier in distribution mode and additionally requires a Developer ID Application signature that Gatekeeper accepts for the Mac app.",
+      "evidence": [
+        {
+          "resource": "repo://docs/browser-v1-release.md",
+          "version": "repo-file-v1:sha256:5911d6b4a64a39b5ffc7d9d353ff2447116a17a55bc6a1947fc6b624f2dbd8cb"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:344e183ba7f6397a63dc577586b7a7b3bf75c0c195728c5bc6d6e6686034a6e8"
+        }
+      ]
+    },
+    {
+      "id": "claim_277e0ff509c547d9a1d922eb2ecd0746",
+      "statement": "The Capture Guide Writer caps its metadata-only request at 131,072 bytes and pins suggestion title, summary, step and instruction length limits to the guide-suggestion contract.",
+      "evidence": [
+        {
+          "resource": "repo://packages/guide-writer/src/index.ts#L13-L30",
+          "version": "repo-lines-v1:sha256:8c0e4c124874e91cb14c53d944d5b5c46eef037c37ee5573e9a2971a1e4fd067:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZjExYmUzNTcwNTIyOTQ1YjAxNjkwNTBjODMzOTc3NzkxNzI1M2U4YjRhMTk5ZDM1MTdiNjM3MWQwYzVhMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZjJhZTMxZmVlYjljMWRkOWJhOTQ3NTAzY2I4ZDc1ZmNiODU2ZjJjMjc0M2U4YzIzZmFmYTdkNDk0ODA1ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNGIyNDA2YTJiNDg0ZGM5N2JjYzc4NDNiYmQwNjAzNTcwNzk5Zjc1NDIxOWU0NjRmYTEwYjRiZTNkYWYxNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1Mjg0OWQ2Y2QyNGE3MGViNzAxZGY1ZjZlOGMyYmZjYWVmNzNmM2U1MGEzOTc5ZTA1N2NmOWJkMjVjODBiMWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1d1b25bbbdc4d759561b0652701455f",
+      "statement": "The platform-neutral capture session model in packages/capture-core exposes createCaptureSession, transitionSession, reduceCaptureEvent and classifyCaptureEvent, and both the browser and the Mac runtimes use it for session state, step merge and revision rules.",
+      "evidence": [
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        }
+      ]
+    },
+    {
+      "id": "claim_0111c58e11ce4da9a6ada8f1cb34d7bc",
+      "statement": "The privacy package provides classifyField, evaluateSiteAccess and retainBrowserLocation, which together determine sensitive-field handling, site access and source URL retention decisions.",
+      "evidence": [
+        {
+          "resource": "repo://packages/privacy/src/index.ts",
+          "version": "repo-file-v1:sha256:d3d07a15566d4905948d3822bd07e7049bbd0b7b633529791ceddb9217e06ce1"
+        }
+      ]
+    },
+    {
+      "id": "claim_0226dbb9530b473e92aae1142a76a701",
+      "statement": "The browser publication path builds publish jobs with createPublishJob and advances them through DurablePublisher, whose durable phases use idempotency keys derived from the durable job ID so retries reuse the same keys after a failure between commit and response.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0003-durable-atrium-publication.md#L8-L28",
+          "version": "repo-lines-v1:sha256:8f5be237abbb10f2b5c051d789b71925d14cf70b51fa49f6430022fc0c823b87:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMTk1NGI2MGI2MDM1YTI0ZmFmNDU0OTk0YTJiZTljY2Q3YTgyYzI0OGM5ZjVkYjg2YTQ1OGEwMmFmMTZhMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MzY4ODNhMjM4MTJiYzRiOGEwYTcyYjE2ODAxMzkxYWEwZjg2Y2NjYzMwYzk3NWQwYzI4NjMwMTEwNzgxNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmY2IwYWQ2YWViYzI1ODk3YWM2ODkwOTRhZDU0OTZhZjdlNGU2NjkwNGEwNmViN2ZkZjAzMDVjODc5OGNlMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/atrium-client/src/index.ts",
+          "version": "repo-file-v1:sha256:42bf8b7fb7f0ec8ff3a475367eec46d73ea98e0b91e2b1d871301bab2956edd0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d785c3ee320a4a8b90ae4727b9ce43d6",
+      "statement": "Raw screenshot assets never become publishable and never enter a publication outbox; flattening decodes the raw image, applies crop and annotations, renders opaque redactions last, re-encodes a new PNG and removes text, EXIF and time metadata chunks.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0002-flattening-and-raw-retention.md#L8-L16",
+          "version": "repo-lines-v1:sha256:6d83c78d3e641ea97162d7d998318c2995529d6e8232d86fe226d942a7cb9be4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmM3NzU5NTM2NTA5NmVkYTFhNzE1YzZhZDY3YjVjYTU5YmMyYzZmMWM4YjQ3NjJiZmJhNjE0MDRjMTAwNTgwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc4NjMzNDA3MDBmYWE5YTgwOGM1ZmI2OGNlMDZlN2Q3YmM2N2E1MGI3YzE2YWUzOGY0MDQwNmQ5ZDkyOTU5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZjYjBhZDZhZWJjMjU4OTdhYzY4OTA5NGFkNTQ5NmFmN2U0ZTY2OTA0YTA2ZWI3ZmRmMDMwNWM4Nzk4Y2UxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUxZGFkNmYzYjJjNmFjYjVkMDIzMGY2ZmE1NWYzYTM0YmE5ZDExMjg4MDZjZjYxMGY1MzgwYTlkN2E2MDJlMCJ9"
+        },
+        {
+          "resource": "repo://docs/adr/0004-native-runtime-and-overlay-boundaries.md#L13-L16",
+          "version": "repo-lines-v1:sha256:7ed6d480888e73c8c7729b6db5743aae474caa9550b8545ee2b4a23bebd680ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA1ODZhYjgzMmYyZDQxNWE1MWVlZTk2MGZjZTJlNTRjMGFlYjQ3Y2M0YWIyNjFiOWM1NGZlNzdhMGE1MjMwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTExMDY5NTcwMGI1ZTJmZTc4NWU1YjEzYjRkMjY0ZGMwNzRhNmM1YzI4ZjQwYzA0OTgwMDFiMzllZmYxN2JlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZkMjNjOGMwYzQxMThhMjMzMzIxZGFmMmQxZDcyOWMwZmEwNzFiMTc0MzBiYzI5MzMyNTliMmY4MWNkNWYwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM1Y2YzYjYxNzJlNmFjMmUyOTJmMzlhY2NhZTEzMDU0NDRkZWU5ZDFhOWUwMDIyZjg0ZjcyYjZhNmVjNGY3OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_36d5e24ad36a401ebd30b30d975d4126",
+      "statement": "The native macOS recorder synchronously persists the session and bounded event receipts before returning an event decision, including for rejected secure-field events, so the journal follows the same persist-before-acknowledgement rule as the browser.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0004-native-runtime-and-overlay-boundaries.md#L13-L13",
+          "version": "repo-lines-v1:sha256:80586ab832f2d415a51eee960fce2e54c0aeb47cc4ab261b9c54fe77a0a5230c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA1ODZhYjgzMmYyZDQxNWE1MWVlZTk2MGZjZTJlNTRjMGFlYjQ3Y2M0YWIyNjFiOWM1NGZlNzdhMGE1MjMwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODA1ODZhYjgzMmYyZDQxNWE1MWVlZTk2MGZjZTJlNTRjMGFlYjQ3Y2M0YWIyNjFiOWM1NGZlNzdhMGE1MjMwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZkMjNjOGMwYzQxMThhMjMzMzIxZGFmMmQxZDcyOWMwZmEwNzFiMTc0MzBiYzI5MzMyNTliMmY4MWNkNWYwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGY2NGNmYWU1MjMxOWZiMzY3MjMyMmMxN2YzY2NjMWY4YjhjMjZhYWI0ODI2NTYyM2NiNWEwMWRiOGVmMGU2OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f25a464f86d24f23b13156d3dcdfb8ec",
+      "statement": "Password values are never read or retained, ordinary typed values are not stored, and recording state is persisted before an event is acknowledged because Manifest V3 service workers can stop at any time.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:f75755f9305f1c70d351da67c1ec8d0588cb292ca66ae4ade9bb38ccfa74cbff"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c9f8f65853145669d529ed7c8efc3a1",
+      "statement": "OAuth and Atrium calls run only in trusted browser or native contexts, tokens are never placed in content scripts, and capture clients make no third-party AI calls; AI-assisted rewriting is allowed only through the district-approved Atrium/AI Studio boundary under an explicit policy.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:f75755f9305f1c70d351da67c1ec8d0588cb292ca66ae4ade9bb38ccfa74cbff"
+        }
+      ]
+    },
+    {
+      "id": "claim_573ee95ee1f044bdbfe4f1c51a3ac38c",
+      "statement": "New Atrium objects are private drafts unless the author explicitly publishes internally, and the native messaging bridge carries bounded metadata-only messages so screenshot bytes never cross it.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:f75755f9305f1c70d351da67c1ec8d0588cb292ca66ae4ade9bb38ccfa74cbff"
+        },
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureNativeHost/AtriumCaptureNativeHost.swift#L1-L50",
+          "version": "repo-lines-v1:sha256:ece9ef7afc387a99a07c7c1c9de7ca07a5fb50f3c95cc49e920958694e53e2a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkODI4MWRiOWFlNThkOGI4MjVmNjYzZTg3MWIzNDFmODlkMDhmYTdhZGZmNTBiZmMyNWFhYzJlNTIwZDliYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NGU1ZDRhZjc4ZjA2ODc5OGNhYjlkYmNlZGI2ZjhjNzZhMDgzMTNkMDYwYzg3NGQzNzc1ZmY0OTMxNTcwZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZGJiMjU4NDUzYzRhYjg4ZWE1NmVmNDExM2IzZWMwNzgwZDk5YjVkOTc3MTU3MDBiNGY2ZDY0Y2ZjZDYzMDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b0a3a7d8aa44836ae8d9eaaee2507f9",
+      "statement": "The managed browser policy accepts only allowlisted storage keys defined in the managed storage schema, and invalid or missing policy fails closed.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/public/managed-storage-schema.json",
+          "version": "repo-file-v1:sha256:a791f5c50fcfcd570883a5b7acbcb7f68b2f1a794c2d995230324c1540ed41cd"
+        },
+        {
+          "resource": "repo://apps/browser-extension/src/managed-policy.ts",
+          "version": "repo-file-v1:sha256:8f0dc1881ebaa0f24d5aa0cf7ccbdf3ec662bd2607ac074efdc03f83a16753d8"
+        }
+      ]
+    },
+    {
+      "id": "claim_85576fbf530c4f31bb9e8d5d0989eb74",
+      "statement": "ADR 0009 makes Chrome Web Store item eomlblaiglafndhplfhilmdcaofhkkbj the authoritative identity; production Atrium must replace the provisional OAuth callback and extension origin with store-assigned ones, and store submission stays blocked until production Atrium accepts them.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0009-chrome-web-store-authoritative-identity.md",
+          "version": "repo-file-v1:sha256:754c296ccba331bddc2c0a4024d6f31c8d9778f4f45d670617cc1a829a69a4d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_92ad532c1ba34ab7b2a8cdec0e9b5720",
+      "statement": "Live Atrium sign-in and private-draft publishing have been accepted with synthetic data, while the browser v1 private PSD-only Chrome Web Store publication, the matching store receipt, verify:pilot, managed-ring promotion, district Developer ID signing and notarization, and Mac MDM ring acceptance remain open.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:158b06f2029b460a277f34ad5bf27e71f0affa96bf48bd839f7acb15271d1e08"
+        },
+        {
+          "resource": "repo://docs/browser-v1-release.md",
+          "version": "repo-file-v1:sha256:5911d6b4a64a39b5ffc7d9d353ff2447116a17a55bc6a1947fc6b624f2dbd8cb"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3a4047daa984605977140bbfe44adcf",
+      "statement": "Firefox is out of scope for v1: the root package.json overrides fx-runner to packages/fx-runner-disabled, a dependency-free fail-closed module that Chrome builds and Chrome tests do not call.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:344e183ba7f6397a63dc577586b7a7b3bf75c0c195728c5bc6d6e6686034a6e8"
+        },
+        {
+          "resource": "repo://packages/fx-runner-disabled/README.md",
+          "version": "repo-file-v1:sha256:9b577bd9f5f26e6e82cd797501a9f3b529de441f15037a06d44dd4bcf9355139"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-21T08:15:03.646Z"
+  }
+}
