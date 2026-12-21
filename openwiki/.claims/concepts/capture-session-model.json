@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:98d85324cde81ccb820548cee95c7ea6f1661e68f49e28814447070175e34f6e",
+  "claims": [
+    {
+      "id": "claim_e5650516f1f54cdca35bd6d0f78622eb",
+      "statement": "The capture session contract defines six states (recording, paused, review, publishable, submitted, archived), and the TypeScript transitionSession function only moves a session between recording, paused and review using the pause, resume and stop commands; any other command or state combination returns the same session object unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://contracts/capture-session.schema.json",
+          "version": "repo-file-v1:sha256:cde7ea7b5efa18984823ca8976e51d93ccc8ab29db72b61f08704d8af75bdda2"
+        },
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        },
+        {
+          "resource": "repo://packages/capture-core/test/capture-core.test.ts",
+          "version": "repo-file-v1:sha256:9647586ed54d9d9f776a6950890a1ac04da6685fb9eca263393952212e8ab3c9"
+        }
+      ]
+    },
+    {
+      "id": "claim_983fadcb66f24c5abc5b325532fb28f2",
+      "statement": "A session transition that changes state increments revision by one and sets updatedAt, while an ignored transition consumes no revision and returns the original object so nothing is persisted.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:ad14f221a47773a71b95bcb5dbd6a2feb6c223be329566dbe386091b97e35fbb"
+        },
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        }
+      ]
+    },
+    {
+      "id": "claim_79988a2975b54dcaa0d942bbc6750bbe",
+      "statement": "The Mac NativeRecorder mirrors the recorder transition table (pause from recording, resume from paused, stop from recording or paused) but throws invalidState for disallowed commands instead of returning the session unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativeRecorder.swift",
+          "version": "repo-file-v1:sha256:3ee23d4bc17a9a46d26fe86e130be04a4702a19ff89c2706988fc57742470a14"
+        }
+      ]
+    },
+    {
+      "id": "claim_70206ee0abf04a38917180c0994ebd9a",
+      "statement": "The Mac recorder's continueRecording moves a review or publishable session back to recording with review status inReview, and rejects every other state including submitted, so a published guide must begin a new session.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativeRecorder.swift",
+          "version": "repo-file-v1:sha256:3ee23d4bc17a9a46d26fe86e130be04a4702a19ff89c2706988fc57742470a14"
+        },
+        {
+          "resource": "repo://apps/macos/Tests/AtriumCaptureCoreTests/NativeRecorderTests.swift",
+          "version": "repo-file-v1:sha256:d240376b75c98271a4e4564721a54e465e1844c78ef969bc25f66102b78094ee"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d7911870040456ca53b16796df08be3",
+      "statement": "Publication sets a session to the submitted state and treats submitted and archived as terminal; these states are not produced by the capture transition function.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativePublishing.swift",
+          "version": "repo-file-v1:sha256:b524ab4c6fbe238882e0a75a426eea14cab0c2fb5761f14e037af3b612f73852"
+        }
+      ]
+    },
+    {
+      "id": "claim_45e471e0b9c04870aa580eeb7b4d9ac1",
+      "statement": "reduceCaptureEvent returns the disposition ignored and leaves the session unchanged whenever the session is not in the recording state, and classifyCaptureEvent gives the same answer without building a reduction so duplicates can be detected before screenshot work.",
+      "evidence": [
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        },
+        {
+          "resource": "repo://packages/capture-core/test/capture-core.test.ts",
+          "version": "repo-file-v1:sha256:9647586ed54d9d9f776a6950890a1ac04da6685fb9eca263393952212e8ab3c9"
+        }
+      ]
+    },
+    {
+      "id": "claim_47458875e32f45fabf2a5a8244baf66d",
+      "statement": "Event merging compares an incoming event only with the last step: the event is merged only when its target has the same role, accessibleName, browser origin and path and it is not earlier than that step; otherwise it is recorded as a new step.",
+      "evidence": [
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb5f1da3946d4337a06acb96944d2e51",
+      "statement": "In the browser reducer, a repeated click within 400 ms or a repeated navigate within 1,000 ms of the same kind discards the event (disposition merged, session object unchanged), and an input following input within 1,250 ms updates the previous step in place (disposition merged, revision incremented, stepId and sequence kept).",
+      "evidence": [
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        },
+        {
+          "resource": "repo://packages/capture-core/test/capture-core.test.ts",
+          "version": "repo-file-v1:sha256:9647586ed54d9d9f776a6950890a1ac04da6685fb9eca263393952212e8ab3c9"
+        }
+      ]
+    },
+    {
+      "id": "claim_830b60cd75c84aa78cd1fc54ae6da5c3",
+      "statement": "A recorded step in the browser reducer receives a new stepId from the injected id factory and sequence equal to the current number of steps, is appended in arrival order without time-sorting, and increments revision by one.",
+      "evidence": [
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        },
+        {
+          "resource": "repo://packages/capture-core/test/capture-core.test.ts",
+          "version": "repo-file-v1:sha256:9647586ed54d9d9f776a6950890a1ac04da6685fb9eca263393952212e8ab3c9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b45afd6de4a74d7a95f415f740c74946",
+      "statement": "The browser repository makes event handling idempotent per eventId by storing an event receipt that records disposition, revision, session ID and step ID; it attaches a captured screenshot only when the disposition is recorded, and it writes an ignored receipt when no active session exists.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:ad14f221a47773a71b95bcb5dbd6a2feb6c223be329566dbe386091b97e35fbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1a9cbc230984f139ed35dd97f415f67",
+      "statement": "The Mac recorder merges input events only when the bundle ID and accessible name match and the gap is 0 to 2 seconds, merges scroll events within 0.75 seconds, and otherwise sorts steps by occurredAt (ties by stepID) and resequences them, so its merge timing and ordering differ from the browser reducer.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativeRecorder.swift",
+          "version": "repo-file-v1:sha256:3ee23d4bc17a9a46d26fe86e130be04a4702a19ff89c2706988fc57742470a14"
+        },
+        {
+          "resource": "repo://apps/macos/Tests/AtriumCaptureCoreTests/NativeRecorderTests.swift",
+          "version": "repo-file-v1:sha256:d240376b75c98271a4e4564721a54e465e1844c78ef969bc25f66102b78094ee"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ff540be23684371aafd445c6aa8d417",
+      "statement": "The Mac recorder stores event receipts in the persisted envelope beside the session, keeps at most the most recent 2,000, persists before returning an acknowledgement, and returns duplicate for a repeated eventID and sensitiveField for a secure or password role, storing only the receipt in that case.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativeRecorder.swift",
+          "version": "repo-file-v1:sha256:3ee23d4bc17a9a46d26fe86e130be04a4702a19ff89c2706988fc57742470a14"
+        },
+        {
+          "resource": "repo://apps/macos/Tests/AtriumCaptureCoreTests/NativeRecorderTests.swift",
+          "version": "repo-file-v1:sha256:d240376b75c98271a4e4564721a54e465e1844c78ef969bc25f66102b78094ee"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ebe8338c5d04c148884e6f6afaf04b3",
+      "statement": "Every editor command that changes content (applied through applyEditorCommand) increments revision, sets the policy review status to inReview and the state to review, which means a publishable guide returns to review when its content changes; only insert_step and update_title are accepted in the publishable state.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:2b5461622a140b75ca1b9e543fc14076cee757726e329d92ab13072970c8134b"
+        },
+        {
+          "resource": "repo://packages/editor-model/test/editor-model.test.ts",
+          "version": "repo-file-v1:sha256:df57fa1396b213dbde56181ad17553363eebd24c9f4e6ec66ded1d0fec4cfcfd"
+        }
+      ]
+    },
+    {
+      "id": "claim_b08e2fabfec44aba8cf9ed4e81b5a5af",
+      "statement": "Renaming a session with update_title changes only the trimmed title and revision and preserves the session state and review status, and titles longer than 500 characters or empty after trimming are rejected with invalid_title.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:2b5461622a140b75ca1b9e543fc14076cee757726e329d92ab13072970c8134b"
+        },
+        {
+          "resource": "repo://packages/editor-model/test/editor-model.test.ts",
+          "version": "repo-file-v1:sha256:df57fa1396b213dbde56181ad17553363eebd24c9f4e6ec66ded1d0fec4cfcfd"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdc60aeeea3641aca50ebe354730c5d0",
+      "statement": "suggest_instruction writes generatedText, title and the district_ai source while leaving a user's editedText and userEdited flag untouched, so user wording survives an AI suggestion.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:2b5461622a140b75ca1b9e543fc14076cee757726e329d92ab13072970c8134b"
+        },
+        {
+          "resource": "repo://packages/editor-model/test/editor-model.test.ts",
+          "version": "repo-file-v1:sha256:df57fa1396b213dbde56181ad17553363eebd24c9f4e6ec66ded1d0fec4cfcfd"
+        }
+      ]
+    },
+    {
+      "id": "claim_63c713b5fd09421ab7c5ff59d77c58d7",
+      "statement": "A step is sensitive when its action is input or it is flagged; a sensitive step with a screenshot requires a redaction annotation covering its scaled target bounds before it can be approved, and canFinalizeReview is true only when the session is in review and reviewIssues returns no sensitive_region_unredacted or step_not_approved issues.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:2b5461622a140b75ca1b9e543fc14076cee757726e329d92ab13072970c8134b"
+        },
+        {
+          "resource": "repo://packages/editor-model/test/editor-model.test.ts",
+          "version": "repo-file-v1:sha256:df57fa1396b213dbde56181ad17553363eebd24c9f4e6ec66ded1d0fec4cfcfd"
+        }
+      ]
+    },
+    {
+      "id": "claim_16976ba2812f4a5aae7aadb01caa853c",
+      "statement": "Adding or removing an annotation on an approved step resets its privacy review to notReviewed, so a changed redaction must be approved again.",
+      "evidence": [
+        {
+          "resource": "repo://packages/editor-model/src/index.ts",
+          "version": "repo-file-v1:sha256:2b5461622a140b75ca1b9e543fc14076cee757726e329d92ab13072970c8134b"
+        }
+      ]
+    },
+    {
+      "id": "claim_57916547021f4066aa004857557ad5d0",
+      "statement": "Browser finalization requires canFinalizeReview, rejects stale revisions and throws privacy_review_incomplete otherwise; on success it writes publishable derivative assets, marks raw assets deleted under delete_after_flatten retention, points derivative steps at the derivative asset, sets review status to approved and state to publishable.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:ad14f221a47773a71b95bcb5dbd6a2feb6c223be329566dbe386091b97e35fbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_e63977e6682f47d09d079fa80683071e",
+      "statement": "The browser batch editor command validates every command against an in-memory copy before any write, rejects a stale expectedRevision with session_revision_changed, and records each commandId so that a retry returns the stored session without reapplying the edit.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:ad14f221a47773a71b95bcb5dbd6a2feb6c223be329566dbe386091b97e35fbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_b93edc97d4f04410bde687af8a3af231",
+      "statement": "Once a publish job exists for a session, any non-title editor command is rejected with guide_content_frozen_after_publish, so only the title can change after publication has started.",
+      "evidence": [
+        {
+          "resource": "repo://apps/browser-extension/src/database.ts",
+          "version": "repo-file-v1:sha256:ad14f221a47773a71b95bcb5dbd6a2feb6c223be329566dbe386091b97e35fbb"
+        }
+      ]
+    },
+    {
+      "id": "claim_3295ef35ac8d4239b759991b13f84942",
+      "statement": "The normalized session carries no platform detail: browser DOM context lives only in step.target.browser and macOS Accessibility context only in step.target.macos, and AGENTS.md requires normalized capture entities to remain platform-neutral.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:f75755f9305f1c70d351da67c1ec8d0588cb292ca66ae4ade9bb38ccfa74cbff"
+        },
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativeRecorder.swift",
+          "version": "repo-file-v1:sha256:3ee23d4bc17a9a46d26fe86e130be04a4702a19ff89c2706988fc57742470a14"
+        },
+        {
+          "resource": "repo://contracts/capture-session.schema.json",
+          "version": "repo-file-v1:sha256:cde7ea7b5efa18984823ca8976e51d93ccc8ab29db72b61f08704d8af75bdda2"
+        },
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        }
+      ]
+    },
+    {
+      "id": "claim_049b1378ca6a4f0985194db12c9859de",
+      "statement": "Input steps never store a typed value: the step instruction is generic intent text, input steps are created with privacy review flagged, and the browser test asserts that the serialized session contains no value key; the Mac adapter never reads an accessibility value attribute and rejects secure or password fields before any step or asset is written.",
+      "evidence": [
+        {
+          "resource": "repo://apps/macos/Sources/AtriumCaptureCore/NativeCaptureModels.swift",
+          "version": "repo-file-v1:sha256:7f8a033bc571bb7c55d7a53fb044f7a5e11ea9935d8c479f3fb9050cd9fc74c1"
+        },
+        {
+          "resource": "repo://apps/macos/Tests/AtriumCaptureCoreTests/NativeRecorderTests.swift",
+          "version": "repo-file-v1:sha256:d240376b75c98271a4e4564721a54e465e1844c78ef969bc25f66102b78094ee"
+        },
+        {
+          "resource": "repo://packages/capture-core/src/index.ts",
+          "version": "repo-file-v1:sha256:53b2e0e4233e4a0fbefc5d8ec55c2bb17425939b2946cb64df5008d855a18721"
+        },
+        {
+          "resource": "repo://packages/capture-core/test/capture-core.test.ts",
+          "version": "repo-file-v1:sha256:9647586ed54d9d9f776a6950890a1ac04da6685fb9eca263393952212e8ab3c9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-21T08:15:03.646Z"
+  }
+}

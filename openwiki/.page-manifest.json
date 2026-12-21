@@ -22,12 +22,26 @@
       "completedBy": "openwiki/0.9.0",
       "completedRunId": "c9c4b77a-08e2-4e19-aaaa-96923e28cff0"
     },
+    "/openwiki/concepts/capture-session-model.md": {
+      "pageVersion": "sha256:98d85324cde81ccb820548cee95c7ea6f1661e68f49e28814447070175e34f6e",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "fef0c213-c70b-4975-9b43-732bb1769e80",
+      "gitHead": "fdb518b2f18552039aaa69387bdbc1c1cec4c8ea",
+      "sourceFingerprint": "sha256:600b2e1c183ed58139dc6d4c2e53df0f85a158fb90c8ff72899a517a89270b4d"
+    },
     "/openwiki/contracts/atrium-publication.md": {
+      "gitHead": "f3e9702343ebf9ffa8941dc6231294b0eac82e17",
+      "sourceFingerprint": "sha256:fbba99e5f8b8613cf3f33a4113a0fdf5dc97578aadc92400bbf9715fb5949e9e",
       "pageVersion": "sha256:08f38129a1b2025762c59400437598119f81b17766d1c116eed4d22db6cf7d7a",
       "completedBy": "openwiki/0.9.0",
-      "completedRunId": "e3afba94-d6fd-474d-894c-6b271c6838d0",
-      "gitHead": "f3e9702343ebf9ffa8941dc6231294b0eac82e17",
-      "sourceFingerprint": "sha256:fbba99e5f8b8613cf3f33a4113a0fdf5dc97578aadc92400bbf9715fb5949e9e"
+      "completedRunId": "e3afba94-d6fd-474d-894c-6b271c6838d0"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:e47c4b0b23ffdc093faae5157d14258a992bede880299ba856f4c9f77dffabc5",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "fef0c213-c70b-4975-9b43-732bb1769e80",
+      "gitHead": "fdb518b2f18552039aaa69387bdbc1c1cec4c8ea",
+      "sourceFingerprint": "sha256:600b2e1c183ed58139dc6d4c2e53df0f85a158fb90c8ff72899a517a89270b4d"
     }
   }
 }
