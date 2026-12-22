@@ -47,3 +47,13 @@ CommonJS exports and supports the repository's Node 24 baseline. The complete
 lint/build/test/package/license gate and `bun run security:audit` pass against that
 resolution. None of these build-only packages is present in the production
 extension bundle.
+
+In December 2026, `bun audit` reported advisories in three more transitive
+development packages, and #75 added root overrides for the patched releases:
+`cross-spawn@7.1.2` (MIT, through ESLint; `GHSA-ghv9-86vm-4v8m`, critical, and
+two more), `css-what@8.1.0` (BSD-2-Clause, through WXT's linkedom;
+`GHSA-4x64-245j-54h4` and two more) and `minimatch@11.0.10` (Blue Oak 1.0.0,
+through ESLint and typescript-eslint; `GHSA-g3hv-75wg-m249` and
+`GHSA-c859-jr93-m5j4`). The first two stay within the ranges their consumers
+ask for. minimatch 11 does not, because no patched 10.x release exists; the
+lint run exercises all three of its consumers.
